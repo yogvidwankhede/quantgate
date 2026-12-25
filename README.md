@@ -106,7 +106,7 @@ significantly by more than 3 points.
 
 ## Quickstart
 Check every committed table and the figure from the raw rows (no model or llama.cpp needed;
-Python 3.12, a few minutes):
+Python 3.12, about a minute):
 
 ```bash
 git clone https://github.com/yogvidwankhede/quantgate && cd quantgate

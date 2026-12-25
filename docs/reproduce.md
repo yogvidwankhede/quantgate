@@ -30,7 +30,7 @@ Re-deriving every table from the committed rows needs no model:
 
     python scripts/check_results.py
 
-The full runs took 35 minutes (0.6B), 43 minutes (0.8B) and 91 minutes (2B) on an Apple M4 Max
+The full runs took 35 minutes (0.6B), 43 minutes (0.8B) and 90 minutes (2B) on an Apple M4 Max
 that was also running other work. `configs/smoke.json` is a quick end-to-end check, not a result.
 
 Conversion needs `torch` and `transformers` in `$PYTHON`; the script fetches llama.cpp's converter

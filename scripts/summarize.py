@@ -90,12 +90,15 @@ def figure(data):
         peak = max(max(r["flip_ci"][1], r["drop_ci"][1]) for r in results.values())
         step = 0.05 if peak <= 0.3 else 0.1 if peak <= 0.6 else 0.2
         high = step * (int(peak / step) + 1)
+        floor = min(min(r["drop_ci"][0] for r in results.values()), 0)
+        below = -int(floor / step - 1) if floor < -0.02 else 0
+        low = -step * below if below else min(floor, 0)
 
-        def y(v, y0=y0, high=high):
-            return y0 + plot * (1 - max(v, 0) / high)
+        def y(v, y0=y0, low=low, high=high):
+            return y0 + plot * (high - v) / (high - low)
 
         out.append(f'<text x="{left}" y="{y0 - 10}" font-weight="600">{label}</text>')
-        for k in range(round(high / step) + 1):
+        for k in range(-below, round(high / step) + 1):
             out.append(f'<path d="M{left} {y(k * step):.1f}H{width - right}" stroke="#e4e4e4"/>'
                        f'<text x="{left - 6}" y="{y(k * step) + 4:.1f}" text-anchor="end">{k * step:.0%}</text>')
         for value, text in ((0.05, "flip PASS 5%"), (0.15, "flip BLOCK 15%")):
