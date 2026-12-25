@@ -4,3 +4,4 @@ __pycache__/
 *.gguf
 .venv/
 .DS_Store
+results/smoke/

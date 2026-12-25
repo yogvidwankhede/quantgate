@@ -1,0 +1,1525 @@
+{
+ "scoring": "mean",
+ "candidates": {
+  "Q8_0": {
+   "n": 3000,
+   "accuracy": 0.43266666666666664,
+   "reference_accuracy": 0.43266666666666664,
+   "drop": 0.0,
+   "drop_ci": [
+    -0.007,
+    0.007
+   ],
+   "flips": 78,
+   "flip_rate": 0.026,
+   "flip_ci": [
+    0.018837051287068807,
+    0.03483814581731215
+   ],
+   "lost": 29,
+   "gained": 29,
+   "mcnemar_p": 1.0,
+   "tvd": 0.010180647725094081,
+   "confidence_shift": -0.001790788457940988,
+   "ece": 0.07060489771080623,
+   "reference_ece": 0.08196833277550952,
+   "brier": 0.6938575524793756,
+   "reference_brier": 0.6952678253319607,
+   "mean_kl": 0.00126272113142,
+   "top1_agreement": 0.9813333333333333,
+   "flip_rate_by_confidence": [
+    0.056,
+    0.022,
+    0.0
+   ],
+   "slices": {
+    "alphabetical": {
+     "n": 250,
+     "lost": 0,
+     "gained": 1,
+     "flip_rate": 0.004,
+     "reference_accuracy": 0.372,
+     "drop": -0.004,
+     "p": 1.0,
+     "holm_p": 1.0
+    },
+    "arithmetic": {
+     "n": 250,
+     "lost": 4,
+     "gained": 2,
+     "flip_rate": 0.028,
+     "reference_accuracy": 0.372,
+     "drop": 0.008,
+     "p": 0.6875000000000003,
+     "holm_p": 1.0
+    },
+    "arithmetic_chain": {
+     "n": 250,
+     "lost": 6,
+     "gained": 0,
+     "flip_rate": 0.04,
+     "reference_accuracy": 0.284,
+     "drop": 0.024,
+     "p": 0.031250000000000014,
+     "holm_p": 1.0
+    },
+    "boolean_logic": {
+     "n": 250,
+     "lost": 0,
+     "gained": 4,
+     "flip_rate": 0.016,
+     "reference_accuracy": 0.736,
+     "drop": -0.016,
+     "p": 0.125,
+     "holm_p": 1.0
+    },
+    "code_trace": {
+     "n": 250,
+     "lost": 4,
+     "gained": 1,
+     "flip_rate": 0.032,
+     "reference_accuracy": 0.352,
+     "drop": 0.012,
+     "p": 0.37500000000000006,
+     "holm_p": 1.0
+    },
+    "dates": {
+     "n": 250,
+     "lost": 2,
+     "gained": 2,
+     "flip_rate": 0.024,
+     "reference_accuracy": 0.272,
+     "drop": 0.0,
+     "p": 1.0,
+     "holm_p": 1.0
+    },
+    "divisibility": {
+     "n": 250,
+     "lost": 3,
+     "gained": 6,
+     "flip_rate": 0.036,
+     "reference_accuracy": 0.848,
+     "drop": -0.012,
+     "p": 0.5078125000000008,
+     "holm_p": 1.0
+    },
+    "letter_count": {
+     "n": 250,
+     "lost": 1,
+     "gained": 5,
+     "flip_rate": 0.036,
+     "reference_accuracy": 0.288,
+     "drop": -0.016,
+     "p": 0.21875000000000008,
+     "holm_p": 1.0
+    },
+    "ordering": {
+     "n": 250,
+     "lost": 3,
+     "gained": 5,
+     "flip_rate": 0.032,
+     "reference_accuracy": 0.524,
+     "drop": -0.008,
+     "p": 0.7265625000000009,
+     "holm_p": 1.0
+    },
+    "state_tracking": {
+     "n": 250,
+     "lost": 1,
+     "gained": 1,
+     "flip_rate": 0.016,
+     "reference_accuracy": 0.316,
+     "drop": 0.0,
+     "p": 1.0,
+     "holm_p": 1.0
+    },
+    "table_lookup": {
+     "n": 250,
+     "lost": 0,
+     "gained": 1,
+     "flip_rate": 0.004,
+     "reference_accuracy": 0.556,
+     "drop": -0.004,
+     "p": 1.0,
+     "holm_p": 1.0
+    },
+    "word_problem": {
+     "n": 250,
+     "lost": 5,
+     "gained": 1,
+     "flip_rate": 0.044,
+     "reference_accuracy": 0.272,
+     "drop": 0.016,
+     "p": 0.21875000000000008,
+     "holm_p": 1.0
+    }
+   },
+   "holm_p": 1.0,
+   "verdict": "PASS"
+  },
+  "Q6_K": {
+   "n": 3000,
+   "accuracy": 0.419,
+   "reference_accuracy": 0.43266666666666664,
+   "drop": 0.013666666666666667,
+   "drop_ci": [
+    0.0023333333333333335,
+    0.025333333333333333
+   ],
+   "flips": 250,
+   "flip_rate": 0.08333333333333333,
+   "flip_ci": [
+    0.07031904003808398,
+    0.09780330129644588
+   ],
+   "lost": 102,
+   "gained": 61,
+   "mcnemar_p": 0.0016468724314866426,
+   "tvd": 0.034082601989808066,
+   "confidence_shift": 0.00204809341738352,
+   "ece": 0.10120143951161854,
+   "reference_ece": 0.08196833277550952,
+   "brier": 0.7064599358797693,
+   "reference_brier": 0.6952678253319607,
+   "mean_kl": 0.009529878080090001,
+   "top1_agreement": 0.944,
+   "flip_rate_by_confidence": [
+    0.149,
+    0.087,
+    0.014
+   ],
+   "slices": {
+    "alphabetical": {
+     "n": 250,
+     "lost": 5,
+     "gained": 1,
+     "flip_rate": 0.032,
+     "reference_accuracy": 0.372,
+     "drop": 0.016,
+     "p": 0.21875000000000008,
+     "holm_p": 1.0
+    },
+    "arithmetic": {
+     "n": 250,
+     "lost": 4,
+     "gained": 6,
+     "flip_rate": 0.056,
+     "reference_accuracy": 0.372,
+     "drop": -0.008,
+     "p": 0.753906250000002,
+     "holm_p": 1.0
+    },
+    "arithmetic_chain": {
+     "n": 250,
+     "lost": 13,
+     "gained": 10,
+     "flip_rate": 0.14,
+     "reference_accuracy": 0.284,
+     "drop": 0.012,
+     "p": 0.6776394844055191,
+     "holm_p": 1.0
+    },
+    "boolean_logic": {
+     "n": 250,
+     "lost": 13,
+     "gained": 4,
+     "flip_rate": 0.068,
+     "reference_accuracy": 0.736,
+     "drop": 0.036,
+     "p": 0.049041748046875035,
+     "holm_p": 1.0
+    },
+    "code_trace": {
+     "n": 250,
+     "lost": 12,
+     "gained": 10,
+     "flip_rate": 0.136,
+     "reference_accuracy": 0.352,
+     "drop": 0.008,
+     "p": 0.8318119049072265,
+     "holm_p": 1.0
+    },
+    "dates": {
+     "n": 250,
+     "lost": 6,
+     "gained": 6,
+     "flip_rate": 0.064,
+     "reference_accuracy": 0.272,
+     "drop": 0.0,
+     "p": 1.0,
+     "holm_p": 1.0
+    },
+    "divisibility": {
+     "n": 250,
+     "lost": 16,
+     "gained": 1,
+     "flip_rate": 0.076,
+     "reference_accuracy": 0.848,
+     "drop": 0.06,
+     "p": 0.0002746582031249999,
+     "holm_p": 0.020050048828124993
+    },
+    "letter_count": {
+     "n": 250,
+     "lost": 14,
+     "gained": 4,
+     "flip_rate": 0.132,
+     "reference_accuracy": 0.288,
+     "drop": 0.04,
+     "p": 0.03088378906249984,
+     "holm_p": 1.0
+    },
+    "ordering": {
+     "n": 250,
+     "lost": 3,
+     "gained": 4,
+     "flip_rate": 0.044,
+     "reference_accuracy": 0.524,
+     "drop": -0.004,
+     "p": 1.0,
+     "holm_p": 1.0
+    },
+    "state_tracking": {
+     "n": 250,
+     "lost": 5,
+     "gained": 6,
+     "flip_rate": 0.1,
+     "reference_accuracy": 0.316,
+     "drop": -0.004,
+     "p": 1.0,
+     "holm_p": 1.0
+    },
+    "table_lookup": {
+     "n": 250,
+     "lost": 4,
+     "gained": 3,
+     "flip_rate": 0.036,
+     "reference_accuracy": 0.556,
+     "drop": 0.004,
+     "p": 1.0,
+     "holm_p": 1.0
+    },
+    "word_problem": {
+     "n": 250,
+     "lost": 7,
+     "gained": 6,
+     "flip_rate": 0.116,
+     "reference_accuracy": 0.272,
+     "drop": 0.004,
+     "p": 1.0,
+     "holm_p": 1.0
+    }
+   },
+   "holm_p": 0.00658748972594657,
+   "verdict": "WARN"
+  },
+  "Q5_K_M": {
+   "n": 3000,
+   "accuracy": 0.432,
+   "reference_accuracy": 0.43266666666666664,
+   "drop": 0.0006666666666666666,
+   "drop_ci": [
+    -0.014,
+    0.015
+   ],
+   "flips": 408,
+   "flip_rate": 0.136,
+   "flip_ci": [
+    0.11963665256186529,
+    0.1536310389604023
+   ],
+   "lost": 134,
+   "gained": 132,
+   "mcnemar_p": 0.951124515831116,
+   "tvd": 0.0565698433855889,
+   "confidence_shift": 0.002012622650981889,
+   "ece": 0.0739761296113741,
+   "reference_ece": 0.08196833277550952,
+   "brier": 0.6923445637693888,
+   "reference_brier": 0.6952678253319607,
+   "mean_kl": 0.03588606101833333,
+   "top1_agreement": 0.9053333333333333,
+   "flip_rate_by_confidence": [
+    0.233,
+    0.155,
+    0.02
+   ],
+   "slices": {
+    "alphabetical": {
+     "n": 250,
+     "lost": 10,
+     "gained": 25,
+     "flip_rate": 0.22,
+     "reference_accuracy": 0.372,
+     "drop": -0.06,
+     "p": 0.01667384780012078,
+     "holm_p": 1.0
+    },
+    "arithmetic": {
+     "n": 250,
+     "lost": 7,
+     "gained": 12,
+     "flip_rate": 0.12,
+     "reference_accuracy": 0.372,
+     "drop": -0.02,
+     "p": 0.359283447265625,
+     "holm_p": 1.0
+    },
+    "arithmetic_chain": {
+     "n": 250,
+     "lost": 18,
+     "gained": 15,
+     "flip_rate": 0.2,
+     "reference_accuracy": 0.284,
+     "drop": 0.012,
+     "p": 0.7283324808813695,
+     "holm_p": 1.0
+    },
+    "boolean_logic": {
+     "n": 250,
+     "lost": 7,
+     "gained": 2,
+     "flip_rate": 0.036,
+     "reference_accuracy": 0.736,
+     "drop": 0.02,
+     "p": 0.17968750000000017,
+     "holm_p": 1.0
+    },
+    "code_trace": {
+     "n": 250,
+     "lost": 13,
+     "gained": 8,
+     "flip_rate": 0.152,
+     "reference_accuracy": 0.352,
+     "drop": 0.02,
+     "p": 0.3833103179931638,
+     "holm_p": 1.0
+    },
+    "dates": {
+     "n": 250,
+     "lost": 8,
+     "gained": 9,
+     "flip_rate": 0.116,
+     "reference_accuracy": 0.272,
+     "drop": -0.004,
+     "p": 1.0,
+     "holm_p": 1.0
+    },
+    "divisibility": {
+     "n": 250,
+     "lost": 36,
+     "gained": 3,
+     "flip_rate": 0.16,
+     "reference_accuracy": 0.848,
+     "drop": 0.132,
+     "p": 3.6088749766349826e-08,
+     "holm_p": 2.8149224817752864e-06
+    },
+    "letter_count": {
+     "n": 250,
+     "lost": 8,
+     "gained": 28,
+     "flip_rate": 0.212,
+     "reference_accuracy": 0.288,
+     "drop": -0.08,
+     "p": 0.0011932429624721451,
+     "holm_p": 0.08352700737305016
+    },
+    "ordering": {
+     "n": 250,
+     "lost": 7,
+     "gained": 7,
+     "flip_rate": 0.088,
+     "reference_accuracy": 0.524,
+     "drop": 0.0,
+     "p": 1.0,
+     "holm_p": 1.0
+    },
+    "state_tracking": {
+     "n": 250,
+     "lost": 9,
+     "gained": 7,
+     "flip_rate": 0.112,
+     "reference_accuracy": 0.316,
+     "drop": 0.008,
+     "p": 0.8036193847656257,
+     "holm_p": 1.0
+    },
+    "table_lookup": {
+     "n": 250,
+     "lost": 5,
+     "gained": 6,
+     "flip_rate": 0.068,
+     "reference_accuracy": 0.556,
+     "drop": -0.004,
+     "p": 1.0,
+     "holm_p": 1.0
+    },
+    "word_problem": {
+     "n": 250,
+     "lost": 6,
+     "gained": 10,
+     "flip_rate": 0.148,
+     "reference_accuracy": 0.272,
+     "drop": -0.016,
+     "p": 0.4544982910156251,
+     "holm_p": 1.0
+    }
+   },
+   "holm_p": 1.0,
+   "verdict": "BLOCK"
+  },
+  "Q4_K_M": {
+   "n": 3000,
+   "accuracy": 0.4196666666666667,
+   "reference_accuracy": 0.43266666666666664,
+   "drop": 0.013,
+   "drop_ci": [
+    -0.007666666666666666,
+    0.033666666666666664
+   ],
+   "flips": 799,
+   "flip_rate": 0.2663333333333333,
+   "flip_ci": [
+    0.2448748737255415,
+    0.288603161073143
+   ],
+   "lost": 281,
+   "gained": 242,
+   "mcnemar_p": 0.09649461874567558,
+   "tvd": 0.10650734839370335,
+   "confidence_shift": 0.008967999875722258,
+   "ece": 0.08813828136657073,
+   "reference_ece": 0.08196833277550952,
+   "brier": 0.7049005991668121,
+   "reference_brier": 0.6952678253319607,
+   "mean_kl": 0.09714557777999999,
+   "top1_agreement": 0.825,
+   "flip_rate_by_confidence": [
+    0.421,
+    0.286,
+    0.092
+   ],
+   "slices": {
+    "alphabetical": {
+     "n": 250,
+     "lost": 21,
+     "gained": 13,
+     "flip_rate": 0.212,
+     "reference_accuracy": 0.372,
+     "drop": 0.032,
+     "p": 0.22948101302609245,
+     "holm_p": 1.0
+    },
+    "arithmetic": {
+     "n": 250,
+     "lost": 31,
+     "gained": 29,
+     "flip_rate": 0.348,
+     "reference_accuracy": 0.372,
+     "drop": 0.008,
+     "p": 0.8974218269914238,
+     "holm_p": 1.0
+    },
+    "arithmetic_chain": {
+     "n": 250,
+     "lost": 27,
+     "gained": 30,
+     "flip_rate": 0.384,
+     "reference_accuracy": 0.284,
+     "drop": -0.012,
+     "p": 0.7913664277791892,
+     "holm_p": 1.0
+    },
+    "boolean_logic": {
+     "n": 250,
+     "lost": 7,
+     "gained": 14,
+     "flip_rate": 0.084,
+     "reference_accuracy": 0.736,
+     "drop": -0.028,
+     "p": 0.18924713134765597,
+     "holm_p": 1.0
+    },
+    "code_trace": {
+     "n": 250,
+     "lost": 19,
+     "gained": 16,
+     "flip_rate": 0.232,
+     "reference_accuracy": 0.352,
+     "drop": 0.012,
+     "p": 0.7358788008568898,
+     "holm_p": 1.0
+    },
+    "dates": {
+     "n": 250,
+     "lost": 11,
+     "gained": 13,
+     "flip_rate": 0.144,
+     "reference_accuracy": 0.272,
+     "drop": -0.008,
+     "p": 0.8388197422027632,
+     "holm_p": 1.0
+    },
+    "divisibility": {
+     "n": 250,
+     "lost": 48,
+     "gained": 2,
+     "flip_rate": 0.244,
+     "reference_accuracy": 0.848,
+     "drop": 0.184,
+     "p": 2.2666313270747156e-12,
+     "holm_p": 1.8359713749305195e-10
+    },
+    "letter_count": {
+     "n": 250,
+     "lost": 34,
+     "gained": 51,
+     "flip_rate": 0.472,
+     "reference_accuracy": 0.288,
+     "drop": -0.068,
+     "p": 0.08205429958748667,
+     "holm_p": 1.0
+    },
+    "ordering": {
+     "n": 250,
+     "lost": 15,
+     "gained": 19,
+     "flip_rate": 0.216,
+     "reference_accuracy": 0.524,
+     "drop": -0.016,
+     "p": 0.6075913612730883,
+     "holm_p": 1.0
+    },
+    "state_tracking": {
+     "n": 250,
+     "lost": 19,
+     "gained": 26,
+     "flip_rate": 0.28,
+     "reference_accuracy": 0.316,
+     "drop": -0.028,
+     "p": 0.37129803447100934,
+     "holm_p": 1.0
+    },
+    "table_lookup": {
+     "n": 250,
+     "lost": 19,
+     "gained": 5,
+     "flip_rate": 0.128,
+     "reference_accuracy": 0.556,
+     "drop": 0.056,
+     "p": 0.006610751152038623,
+     "holm_p": 0.4296988248825105
+    },
+    "word_problem": {
+     "n": 250,
+     "lost": 30,
+     "gained": 24,
+     "flip_rate": 0.452,
+     "reference_accuracy": 0.272,
+     "drop": 0.024,
+     "p": 0.49661743531793906,
+     "holm_p": 1.0
+    }
+   },
+   "holm_p": 0.28948385623702677,
+   "verdict": "BLOCK"
+  },
+  "Q4_0": {
+   "n": 3000,
+   "accuracy": 0.37766666666666665,
+   "reference_accuracy": 0.43266666666666664,
+   "drop": 0.055,
+   "drop_ci": [
+    0.03133333333333333,
+    0.07933333333333334
+   ],
+   "flips": 1160,
+   "flip_rate": 0.38666666666666666,
+   "flip_ci": [
+    0.36279476703117153,
+    0.410931721415833
+   ],
+   "lost": 448,
+   "gained": 283,
+   "mcnemar_p": 1.122276343829808e-09,
+   "tvd": 0.1736754722985757,
+   "confidence_shift": 0.03570225097610619,
+   "ece": 0.15411500441581505,
+   "reference_ece": 0.08196833277550952,
+   "brier": 0.7639364449532474,
+   "reference_brier": 0.6952678253319607,
+   "mean_kl": 0.7443245597703334,
+   "top1_agreement": 0.499,
+   "flip_rate_by_confidence": [
+    0.564,
+    0.413,
+    0.183
+   ],
+   "slices": {
+    "alphabetical": {
+     "n": 250,
+     "lost": 38,
+     "gained": 17,
+     "flip_rate": 0.372,
+     "reference_accuracy": 0.372,
+     "drop": 0.084,
+     "p": 0.006455803109956778,
+     "holm_p": 0.4260830052571473
+    },
+    "arithmetic": {
+     "n": 250,
+     "lost": 49,
+     "gained": 28,
+     "flip_rate": 0.512,
+     "reference_accuracy": 0.372,
+     "drop": 0.084,
+     "p": 0.022033458764821982,
+     "holm_p": 1.0
+    },
+    "arithmetic_chain": {
+     "n": 250,
+     "lost": 46,
+     "gained": 49,
+     "flip_rate": 0.612,
+     "reference_accuracy": 0.284,
+     "drop": -0.012,
+     "p": 0.8375560707291082,
+     "holm_p": 1.0
+    },
+    "boolean_logic": {
+     "n": 250,
+     "lost": 16,
+     "gained": 2,
+     "flip_rate": 0.072,
+     "reference_accuracy": 0.736,
+     "drop": 0.056,
+     "p": 0.0013122558593749935,
+     "holm_p": 0.09054565429687456
+    },
+    "code_trace": {
+     "n": 250,
+     "lost": 27,
+     "gained": 29,
+     "flip_rate": 0.424,
+     "reference_accuracy": 0.352,
+     "drop": -0.008,
+     "p": 0.8938530948350264,
+     "holm_p": 1.0
+    },
+    "dates": {
+     "n": 250,
+     "lost": 22,
+     "gained": 27,
+     "flip_rate": 0.336,
+     "reference_accuracy": 0.272,
+     "drop": -0.02,
+     "p": 0.5681724128491676,
+     "holm_p": 1.0
+    },
+    "divisibility": {
+     "n": 250,
+     "lost": 84,
+     "gained": 1,
+     "flip_rate": 0.396,
+     "reference_accuracy": 0.848,
+     "drop": 0.332,
+     "p": 4.446095792472476e-24,
+     "holm_p": 3.690259507752155e-22
+    },
+    "letter_count": {
+     "n": 250,
+     "lost": 32,
+     "gained": 65,
+     "flip_rate": 0.56,
+     "reference_accuracy": 0.288,
+     "drop": -0.132,
+     "p": 0.0010496073324913003,
+     "holm_p": 0.07452212060688232
+    },
+    "ordering": {
+     "n": 250,
+     "lost": 41,
+     "gained": 23,
+     "flip_rate": 0.372,
+     "reference_accuracy": 0.524,
+     "drop": 0.072,
+     "p": 0.032765759098823406,
+     "holm_p": 1.0
+    },
+    "state_tracking": {
+     "n": 250,
+     "lost": 14,
+     "gained": 12,
+     "flip_rate": 0.196,
+     "reference_accuracy": 0.316,
+     "drop": 0.008,
+     "p": 0.845018982887272,
+     "holm_p": 1.0
+    },
+    "table_lookup": {
+     "n": 250,
+     "lost": 40,
+     "gained": 3,
+     "flip_rate": 0.232,
+     "reference_accuracy": 0.556,
+     "drop": 0.148,
+     "p": 3.021341399289649e-09,
+     "holm_p": 2.3868597054388226e-07
+    },
+    "word_problem": {
+     "n": 250,
+     "lost": 39,
+     "gained": 27,
+     "flip_rate": 0.556,
+     "reference_accuracy": 0.272,
+     "drop": 0.048,
+     "p": 0.1752857944430332,
+     "holm_p": 1.0
+    }
+   },
+   "holm_p": 6.733658062978848e-09,
+   "verdict": "BLOCK"
+  },
+  "Q3_K_M": {
+   "n": 3000,
+   "accuracy": 0.39966666666666667,
+   "reference_accuracy": 0.43266666666666664,
+   "drop": 0.033,
+   "drop_ci": [
+    0.008333333333333333,
+    0.058
+   ],
+   "flips": 1182,
+   "flip_rate": 0.394,
+   "flip_ci": [
+    0.3700345152187485,
+    0.41833318876659265
+   ],
+   "lost": 433,
+   "gained": 334,
+   "mcnemar_p": 0.00039555669109825954,
+   "tvd": 0.17151118364137605,
+   "confidence_shift": -0.008079185830712928,
+   "ece": 0.08833356760899591,
+   "reference_ece": 0.08196833277550952,
+   "brier": 0.7162309290604029,
+   "reference_brier": 0.6952678253319607,
+   "mean_kl": 0.30890593239866665,
+   "top1_agreement": 0.6803333333333333,
+   "flip_rate_by_confidence": [
+    0.537,
+    0.41,
+    0.235
+   ],
+   "slices": {
+    "alphabetical": {
+     "n": 250,
+     "lost": 17,
+     "gained": 24,
+     "flip_rate": 0.252,
+     "reference_accuracy": 0.372,
+     "drop": -0.028,
+     "p": 0.34888887944907654,
+     "holm_p": 1.0
+    },
+    "arithmetic": {
+     "n": 250,
+     "lost": 41,
+     "gained": 15,
+     "flip_rate": 0.36,
+     "reference_accuracy": 0.372,
+     "drop": 0.104,
+     "p": 0.0006855641563783911,
+     "holm_p": 0.049360619259244155
+    },
+    "arithmetic_chain": {
+     "n": 250,
+     "lost": 33,
+     "gained": 35,
+     "flip_rate": 0.468,
+     "reference_accuracy": 0.284,
+     "drop": -0.008,
+     "p": 0.9035973456834954,
+     "holm_p": 1.0
+    },
+    "boolean_logic": {
+     "n": 250,
+     "lost": 34,
+     "gained": 13,
+     "flip_rate": 0.188,
+     "reference_accuracy": 0.736,
+     "drop": 0.084,
+     "p": 0.003087676461518619,
+     "holm_p": 0.2099619993832661
+    },
+    "code_trace": {
+     "n": 250,
+     "lost": 42,
+     "gained": 39,
+     "flip_rate": 0.54,
+     "reference_accuracy": 0.352,
+     "drop": 0.012,
+     "p": 0.8243132151052169,
+     "holm_p": 1.0
+    },
+    "dates": {
+     "n": 250,
+     "lost": 28,
+     "gained": 26,
+     "flip_rate": 0.392,
+     "reference_accuracy": 0.272,
+     "drop": 0.008,
+     "p": 0.8919231511047588,
+     "holm_p": 1.0
+    },
+    "divisibility": {
+     "n": 250,
+     "lost": 47,
+     "gained": 22,
+     "flip_rate": 0.32,
+     "reference_accuracy": 0.848,
+     "drop": 0.1,
+     "p": 0.0035448128470210467,
+     "holm_p": 0.23750246075041012
+    },
+    "letter_count": {
+     "n": 250,
+     "lost": 45,
+     "gained": 65,
+     "flip_rate": 0.636,
+     "reference_accuracy": 0.288,
+     "drop": -0.08,
+     "p": 0.06956519633623894,
+     "holm_p": 1.0
+    },
+    "ordering": {
+     "n": 250,
+     "lost": 29,
+     "gained": 17,
+     "flip_rate": 0.288,
+     "reference_accuracy": 0.524,
+     "drop": 0.048,
+     "p": 0.10380535550410748,
+     "holm_p": 1.0
+    },
+    "state_tracking": {
+     "n": 250,
+     "lost": 33,
+     "gained": 31,
+     "flip_rate": 0.412,
+     "reference_accuracy": 0.316,
+     "drop": 0.008,
+     "p": 0.9006532462520166,
+     "holm_p": 1.0
+    },
+    "table_lookup": {
+     "n": 250,
+     "lost": 45,
+     "gained": 16,
+     "flip_rate": 0.308,
+     "reference_accuracy": 0.556,
+     "drop": 0.116,
+     "p": 0.0002642786618272933,
+     "holm_p": 0.019556620975219704
+    },
+    "word_problem": {
+     "n": 250,
+     "lost": 39,
+     "gained": 31,
+     "flip_rate": 0.564,
+     "reference_accuracy": 0.272,
+     "drop": 0.032,
+     "p": 0.4029630750460776,
+     "holm_p": 1.0
+    }
+   },
+   "holm_p": 0.0019777834554912978,
+   "verdict": "BLOCK"
+  },
+  "Q2_K": {
+   "n": 3000,
+   "accuracy": 0.26466666666666666,
+   "reference_accuracy": 0.43266666666666664,
+   "drop": 0.168,
+   "drop_ci": [
+    0.13733333333333334,
+    0.19833333333333333
+   ],
+   "flips": 1942,
+   "flip_rate": 0.6473333333333333,
+   "flip_ci": [
+    0.6234598021973592,
+    0.6706956703648657
+   ],
+   "lost": 868,
+   "gained": 364,
+   "mcnemar_p": 6.600789395696867e-48,
+   "tvd": 0.4098910268181176,
+   "confidence_shift": 0.13911098626008922,
+   "ece": 0.370523739699798,
+   "reference_ece": 0.08196833277550952,
+   "brier": 0.9973164758835488,
+   "reference_brier": 0.6952678253319607,
+   "mean_kl": 7.283836558999999,
+   "top1_agreement": 0.0003333333333333333,
+   "flip_rate_by_confidence": [
+    0.641,
+    0.636,
+    0.665
+   ],
+   "slices": {
+    "alphabetical": {
+     "n": 250,
+     "lost": 72,
+     "gained": 49,
+     "flip_rate": 0.808,
+     "reference_accuracy": 0.372,
+     "drop": 0.092,
+     "p": 0.045051739725739004,
+     "holm_p": 1.0
+    },
+    "arithmetic": {
+     "n": 250,
+     "lost": 54,
+     "gained": 33,
+     "flip_rate": 0.56,
+     "reference_accuracy": 0.372,
+     "drop": 0.084,
+     "p": 0.03141811023384531,
+     "holm_p": 1.0
+    },
+    "arithmetic_chain": {
+     "n": 250,
+     "lost": 61,
+     "gained": 22,
+     "flip_rate": 0.72,
+     "reference_accuracy": 0.284,
+     "drop": 0.156,
+     "p": 2.1806574627156456e-05,
+     "holm_p": 0.0016572996716638906
+    },
+    "boolean_logic": {
+     "n": 250,
+     "lost": 109,
+     "gained": 55,
+     "flip_rate": 0.656,
+     "reference_accuracy": 0.736,
+     "drop": 0.216,
+     "p": 2.9946595084085227e-05,
+     "holm_p": 0.002245994631306392
+    },
+    "code_trace": {
+     "n": 250,
+     "lost": 54,
+     "gained": 13,
+     "flip_rate": 0.588,
+     "reference_accuracy": 0.352,
+     "drop": 0.164,
+     "p": 4.465834680182166e-07,
+     "holm_p": 3.438692703740268e-05
+    },
+    "dates": {
+     "n": 250,
+     "lost": 57,
+     "gained": 39,
+     "flip_rate": 0.844,
+     "reference_accuracy": 0.272,
+     "drop": 0.072,
+     "p": 0.0821930685569461,
+     "holm_p": 1.0
+    },
+    "divisibility": {
+     "n": 250,
+     "lost": 163,
+     "gained": 5,
+     "flip_rate": 0.74,
+     "reference_accuracy": 0.848,
+     "drop": 0.632,
+     "p": 5.789366434709288e-42,
+     "holm_p": 4.863067805155802e-40
+    },
+    "letter_count": {
+     "n": 250,
+     "lost": 24,
+     "gained": 34,
+     "flip_rate": 0.412,
+     "reference_accuracy": 0.288,
+     "drop": -0.04,
+     "p": 0.23704711476271972,
+     "holm_p": 1.0
+    },
+    "ordering": {
+     "n": 250,
+     "lost": 93,
+     "gained": 28,
+     "flip_rate": 0.656,
+     "reference_accuracy": 0.524,
+     "drop": 0.26,
+     "p": 2.440104319476565e-09,
+     "holm_p": 1.9520834555812522e-07
+    },
+    "state_tracking": {
+     "n": 250,
+     "lost": 52,
+     "gained": 41,
+     "flip_rate": 0.656,
+     "reference_accuracy": 0.316,
+     "drop": 0.044,
+     "p": 0.2997316968970389,
+     "holm_p": 1.0
+    },
+    "table_lookup": {
+     "n": 250,
+     "lost": 95,
+     "gained": 16,
+     "flip_rate": 0.628,
+     "reference_accuracy": 0.556,
+     "drop": 0.316,
+     "p": 7.519631891797826e-15,
+     "holm_p": 6.166098151274217e-13
+    },
+    "word_problem": {
+     "n": 250,
+     "lost": 34,
+     "gained": 29,
+     "flip_rate": 0.5,
+     "reference_accuracy": 0.272,
+     "drop": 0.02,
+     "p": 0.6146550157654443,
+     "holm_p": 1.0
+    }
+   },
+   "holm_p": 4.620552576987807e-47,
+   "verdict": "BLOCK"
+  }
+ },
+ "controls": {
+  "cpu": {
+   "n": 3000,
+   "accuracy": 0.432,
+   "reference_accuracy": 0.43266666666666664,
+   "drop": 0.0006666666666666666,
+   "drop_ci": [
+    -0.001,
+    0.0023333333333333335
+   ],
+   "flips": 14,
+   "flip_rate": 0.004666666666666667,
+   "flip_ci": [
+    0.0025535874692743654,
+    0.00781748956174022
+   ],
+   "lost": 4,
+   "gained": 2,
+   "mcnemar_p": 0.6875000000000003,
+   "tvd": 0.002633700016174762,
+   "confidence_shift": 2.2263104205892244e-05,
+   "ece": 0.08049907429829543,
+   "reference_ece": 0.08196833277550952,
+   "brier": 0.6952681351299523,
+   "reference_brier": 0.6952678253319607,
+   "mean_kl": 0.00010993449376737334,
+   "top1_agreement": 0.997,
+   "flip_rate_by_confidence": [
+    0.011,
+    0.003,
+    0.0
+   ],
+   "slices": {
+    "alphabetical": {
+     "n": 250,
+     "lost": 0,
+     "gained": 1,
+     "flip_rate": 0.004,
+     "reference_accuracy": 0.372,
+     "drop": -0.004,
+     "p": 1.0
+    },
+    "arithmetic": {
+     "n": 250,
+     "lost": 1,
+     "gained": 0,
+     "flip_rate": 0.004,
+     "reference_accuracy": 0.372,
+     "drop": 0.004,
+     "p": 1.0
+    },
+    "arithmetic_chain": {
+     "n": 250,
+     "lost": 2,
+     "gained": 0,
+     "flip_rate": 0.012,
+     "reference_accuracy": 0.284,
+     "drop": 0.008,
+     "p": 0.5
+    },
+    "boolean_logic": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.0,
+     "reference_accuracy": 0.736,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "code_trace": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.008,
+     "reference_accuracy": 0.352,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "dates": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.0,
+     "reference_accuracy": 0.272,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "divisibility": {
+     "n": 250,
+     "lost": 0,
+     "gained": 1,
+     "flip_rate": 0.004,
+     "reference_accuracy": 0.848,
+     "drop": -0.004,
+     "p": 1.0
+    },
+    "letter_count": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.004,
+     "reference_accuracy": 0.288,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "ordering": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.0,
+     "reference_accuracy": 0.524,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "state_tracking": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.0,
+     "reference_accuracy": 0.316,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "table_lookup": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.004,
+     "reference_accuracy": 0.556,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "word_problem": {
+     "n": 250,
+     "lost": 1,
+     "gained": 0,
+     "flip_rate": 0.016,
+     "reference_accuracy": 0.272,
+     "drop": 0.004,
+     "p": 1.0
+    }
+   }
+  },
+  "paraphrase": {
+   "n": 3000,
+   "accuracy": 0.43433333333333335,
+   "reference_accuracy": 0.43266666666666664,
+   "drop": -0.0016666666666666668,
+   "drop_ci": [
+    -0.011,
+    0.007666666666666666
+   ],
+   "flips": 326,
+   "flip_rate": 0.10866666666666666,
+   "flip_ci": [
+    0.09774896393228838,
+    0.12035396091177519
+   ],
+   "lost": 101,
+   "gained": 106,
+   "mcnemar_p": 0.7810774798071403,
+   "tvd": 0.04672788558949057,
+   "confidence_shift": 0.007357273383850893,
+   "ece": 0.06995079376239069,
+   "reference_ece": 0.08196833277550952,
+   "brier": 0.6906018922641488,
+   "reference_brier": 0.6952678253319607,
+   "mean_kl": 0.0,
+   "top1_agreement": 1.0,
+   "flip_rate_by_confidence": [
+    0.176,
+    0.128,
+    0.022
+   ],
+   "slices": {
+    "alphabetical": {
+     "n": 250,
+     "lost": 7,
+     "gained": 6,
+     "flip_rate": 0.08,
+     "reference_accuracy": 0.372,
+     "drop": 0.004,
+     "p": 1.0
+    },
+    "arithmetic": {
+     "n": 250,
+     "lost": 12,
+     "gained": 10,
+     "flip_rate": 0.112,
+     "reference_accuracy": 0.372,
+     "drop": 0.008,
+     "p": 0.8318119049072265
+    },
+    "arithmetic_chain": {
+     "n": 250,
+     "lost": 16,
+     "gained": 14,
+     "flip_rate": 0.188,
+     "reference_accuracy": 0.284,
+     "drop": 0.008,
+     "p": 0.8555355519056357
+    },
+    "boolean_logic": {
+     "n": 250,
+     "lost": 0,
+     "gained": 3,
+     "flip_rate": 0.012,
+     "reference_accuracy": 0.736,
+     "drop": -0.012,
+     "p": 0.25000000000000006
+    },
+    "code_trace": {
+     "n": 250,
+     "lost": 12,
+     "gained": 3,
+     "flip_rate": 0.1,
+     "reference_accuracy": 0.352,
+     "drop": 0.036,
+     "p": 0.03515625000000005
+    },
+    "dates": {
+     "n": 250,
+     "lost": 7,
+     "gained": 6,
+     "flip_rate": 0.068,
+     "reference_accuracy": 0.272,
+     "drop": 0.004,
+     "p": 1.0
+    },
+    "divisibility": {
+     "n": 250,
+     "lost": 2,
+     "gained": 14,
+     "flip_rate": 0.08,
+     "reference_accuracy": 0.848,
+     "drop": -0.048,
+     "p": 0.004180908203125011
+    },
+    "letter_count": {
+     "n": 250,
+     "lost": 21,
+     "gained": 23,
+     "flip_rate": 0.3,
+     "reference_accuracy": 0.288,
+     "drop": -0.008,
+     "p": 0.8803958212806673
+    },
+    "ordering": {
+     "n": 250,
+     "lost": 3,
+     "gained": 8,
+     "flip_rate": 0.084,
+     "reference_accuracy": 0.524,
+     "drop": -0.02,
+     "p": 0.22656250000000014
+    },
+    "state_tracking": {
+     "n": 250,
+     "lost": 6,
+     "gained": 4,
+     "flip_rate": 0.092,
+     "reference_accuracy": 0.316,
+     "drop": 0.008,
+     "p": 0.753906250000002
+    },
+    "table_lookup": {
+     "n": 250,
+     "lost": 5,
+     "gained": 9,
+     "flip_rate": 0.072,
+     "reference_accuracy": 0.556,
+     "drop": -0.016,
+     "p": 0.42395019531250033
+    },
+    "word_problem": {
+     "n": 250,
+     "lost": 10,
+     "gained": 6,
+     "flip_rate": 0.116,
+     "reference_accuracy": 0.272,
+     "drop": 0.016,
+     "p": 0.4544982910156251
+    }
+   }
+  },
+  "rerun": {
+   "n": 3000,
+   "accuracy": 0.43266666666666664,
+   "reference_accuracy": 0.43266666666666664,
+   "drop": 0.0,
+   "drop_ci": [
+    0.0,
+    0.0
+   ],
+   "flips": 0,
+   "flip_rate": 0.0,
+   "flip_ci": [
+    0.0,
+    0.0012288708038252771
+   ],
+   "lost": 0,
+   "gained": 0,
+   "mcnemar_p": 1.0,
+   "tvd": 0.0,
+   "confidence_shift": 0.0,
+   "ece": 0.08196833277550952,
+   "reference_ece": 0.08196833277550952,
+   "brier": 0.6952678253319607,
+   "reference_brier": 0.6952678253319607,
+   "mean_kl": 2.9251193524063337e-07,
+   "top1_agreement": 0.9996666666666667,
+   "flip_rate_by_confidence": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "slices": {
+    "alphabetical": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.0,
+     "reference_accuracy": 0.372,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "arithmetic": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.0,
+     "reference_accuracy": 0.372,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "arithmetic_chain": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.0,
+     "reference_accuracy": 0.284,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "boolean_logic": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.0,
+     "reference_accuracy": 0.736,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "code_trace": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.0,
+     "reference_accuracy": 0.352,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "dates": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.0,
+     "reference_accuracy": 0.272,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "divisibility": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.0,
+     "reference_accuracy": 0.848,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "letter_count": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.0,
+     "reference_accuracy": 0.288,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "ordering": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.0,
+     "reference_accuracy": 0.524,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "state_tracking": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.0,
+     "reference_accuracy": 0.316,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "table_lookup": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.0,
+     "reference_accuracy": 0.556,
+     "drop": 0.0,
+     "p": 1.0
+    },
+    "word_problem": {
+     "n": 250,
+     "lost": 0,
+     "gained": 0,
+     "flip_rate": 0.0,
+     "reference_accuracy": 0.272,
+     "drop": 0.0,
+     "p": 1.0
+    }
+   }
+  }
+ }
+}

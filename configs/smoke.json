@@ -1,0 +1,8 @@
+{
+  "name": "smoke",
+  "model": "work/Qwen3.5-2B-BF16.gguf",
+  "source": "unsloth/Qwen3.5-2B-GGUF, Qwen3.5-2B-BF16.gguf",
+  "per_category": 4,
+  "levels": ["Q8_0", "Q2_K"],
+  "controls": false
+}

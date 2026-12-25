@@ -62,4 +62,6 @@ top-choice probability, expected calibration error (10 bins), Brier score, next-
 top-1 agreement, and flip rate by thirds of reference confidence.
 
 ## Departures
-None so far.
+No rule, threshold, item or model changed after the run. Added to the reporting after seeing the
+results: a table of what the accuracy rule alone would block, which rules block each candidate,
+the guessing baseline and a summary figure (`scripts/summarize.py`).

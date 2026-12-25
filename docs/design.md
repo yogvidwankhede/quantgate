@@ -14,6 +14,7 @@ much evidence is needed to say so?
 | `quantgate/gate.py` | Pairs runs by item, computes metrics, applies the rules in [protocol.md](protocol.md). |
 | `quantgate/power.py` | Item counts needed for the gate's claims. |
 | `quantgate/run.py` | Quantize, score, delete; records hashes, versions and file sizes in `meta.json`. |
+| `scripts/summarize.py` | Summary table and figure, generated from the rows. |
 
 The runner writes raw per-choice numbers, not decisions. Every metric and verdict can be
 recomputed from the committed rows, and CI does so (`scripts/check_results.py`).

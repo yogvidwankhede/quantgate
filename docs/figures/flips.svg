@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="734" viewBox="0 0 760 734" font-family="system-ui, sans-serif" font-size="12" fill="#222222">
+<rect width="760" height="734" fill="#ffffff"/>
+<rect x="50" y="12" width="11" height="11" fill="#4269d0"/><text x="66" y="22">answers changed (flip rate)</text>
+<circle cx="255" cy="17" r="5" fill="#d9622b"/><text x="265" y="22">accuracy lost (drop)</text>
+<text x="748" y="22" text-anchor="end">whiskers: simultaneous 95% intervals</text>
+<text x="50" y="64" font-weight="600">Qwen3.5-2B</text>
+<path d="M50 220.6H748" stroke="#e4e4e4"/><text x="44" y="224.6" text-anchor="end">0%</text>
+<path d="M50 184.0H748" stroke="#e4e4e4"/><text x="44" y="188.0" text-anchor="end">20%</text>
+<path d="M50 147.3H748" stroke="#e4e4e4"/><text x="44" y="151.3" text-anchor="end">40%</text>
+<path d="M50 110.7H748" stroke="#e4e4e4"/><text x="44" y="114.7" text-anchor="end">60%</text>
+<path d="M50 74.0H748" stroke="#e4e4e4"/><text x="44" y="78.0" text-anchor="end">80%</text>
+<path d="M50 211.5H748" stroke="#888888" stroke-dasharray="4 3"/><text x="748" y="208.5" text-anchor="end" fill="#666666" font-size="10">flip PASS 5%</text>
+<path d="M50 193.1H748" stroke="#888888" stroke-dasharray="4 3"/><text x="748" y="190.1" text-anchor="end" fill="#666666" font-size="10">flip BLOCK 15%</text>
+<rect x="71.5" y="216.1" width="24" height="4.5" fill="#4269d0"/>
+<path d="M83.5 217.4V214.5M79.5 214.5h8M79.5 217.4h8" stroke="#222222" fill="none"/>
+<path d="M107.5 222.3V219.9M103.5 219.9h8M103.5 222.3h8" stroke="#222222" fill="none"/>
+<circle cx="107.5" cy="221.1" r="5" fill="#d9622b"/>
+<text x="93.5" y="240" text-anchor="middle">Q8_0</text>
+<text x="93.5" y="254" text-anchor="middle" font-size="10" fill="#666666">PASS</text>
+<rect x="159.8" y="204.8" width="24" height="15.8" fill="#4269d0"/>
+<path d="M171.8 207.2V202.1M167.8 202.1h8M167.8 207.2h8" stroke="#222222" fill="none"/>
+<path d="M195.8 220.2V216.0M191.8 216.0h8M191.8 220.2h8" stroke="#222222" fill="none"/>
+<circle cx="195.8" cy="218.1" r="5" fill="#d9622b"/>
+<text x="181.8" y="240" text-anchor="middle">Q6_K</text>
+<text x="181.8" y="254" text-anchor="middle" font-size="10" fill="#666666">WARN</text>
+<rect x="248.1" y="195.4" width="24" height="25.2" fill="#4269d0"/>
+<path d="M260.1 198.4V192.2M256.1 192.2h8M256.1 198.4h8" stroke="#222222" fill="none"/>
+<path d="M284.1 224.0V218.6M280.1 218.6h8M280.1 224.0h8" stroke="#222222" fill="none"/>
+<circle cx="284.1" cy="221.3" r="5" fill="#d9622b"/>
+<text x="270.1" y="240" text-anchor="middle">Q5_K_M</text>
+<text x="270.1" y="254" text-anchor="middle" font-size="10" fill="#666666">BLOCK</text>
+<rect x="336.4" y="171.2" width="24" height="49.4" fill="#4269d0"/>
+<path d="M348.4 175.2V167.1M344.4 167.1h8M344.4 175.2h8" stroke="#222222" fill="none"/>
+<path d="M372.4 221.9V214.3M368.4 214.3h8M368.4 221.9h8" stroke="#222222" fill="none"/>
+<circle cx="372.4" cy="218.1" r="5" fill="#d9622b"/>
+<text x="358.4" y="240" text-anchor="middle">Q4_K_M</text>
+<text x="358.4" y="254" text-anchor="middle" font-size="10" fill="#666666">BLOCK</text>
+<rect x="424.7" y="148.4" width="24" height="72.2" fill="#4269d0"/>
+<path d="M436.7 152.8V144.0M432.7 144.0h8M432.7 152.8h8" stroke="#222222" fill="none"/>
+<path d="M460.7 215.3V206.5M456.7 206.5h8M456.7 215.3h8" stroke="#222222" fill="none"/>
+<circle cx="460.7" cy="210.9" r="5" fill="#d9622b"/>
+<text x="446.7" y="240" text-anchor="middle">Q4_0</text>
+<text x="446.7" y="254" text-anchor="middle" font-size="10" fill="#666666">BLOCK</text>
+<rect x="513.0" y="147.1" width="24" height="73.5" fill="#4269d0"/>
+<path d="M525.0 151.5V142.7M521.0 142.7h8M521.0 151.5h8" stroke="#222222" fill="none"/>
+<path d="M549.0 219.0V209.8M545.0 209.8h8M545.0 219.0h8" stroke="#222222" fill="none"/>
+<circle cx="549.0" cy="214.4" r="5" fill="#d9622b"/>
+<text x="535.0" y="240" text-anchor="middle">Q3_K_M</text>
+<text x="535.0" y="254" text-anchor="middle" font-size="10" fill="#666666">BLOCK</text>
+<rect x="601.3" y="95.8" width="24" height="124.8" fill="#4269d0"/>
+<path d="M613.3 100.1V91.6M609.3 91.6h8M609.3 100.1h8" stroke="#222222" fill="none"/>
+<path d="M637.3 194.8V183.4M633.3 183.4h8M633.3 194.8h8" stroke="#222222" fill="none"/>
+<circle cx="637.3" cy="189.1" r="5" fill="#d9622b"/>
+<text x="623.3" y="240" text-anchor="middle">Q2_K</text>
+<text x="623.3" y="254" text-anchor="middle" font-size="10" fill="#666666">BLOCK</text>
+<text x="50" y="294" font-weight="600">Qwen3.5-0.8B</text>
+<path d="M50 454.0H748" stroke="#e4e4e4"/><text x="44" y="458.0" text-anchor="end">-20%</text>
+<path d="M50 424.0H748" stroke="#e4e4e4"/><text x="44" y="428.0" text-anchor="end">0%</text>
+<path d="M50 394.0H748" stroke="#e4e4e4"/><text x="44" y="398.0" text-anchor="end">20%</text>
+<path d="M50 364.0H748" stroke="#e4e4e4"/><text x="44" y="368.0" text-anchor="end">40%</text>
+<path d="M50 334.0H748" stroke="#e4e4e4"/><text x="44" y="338.0" text-anchor="end">60%</text>
+<path d="M50 304.0H748" stroke="#e4e4e4"/><text x="44" y="308.0" text-anchor="end">80%</text>
+<path d="M50 416.5H748" stroke="#888888" stroke-dasharray="4 3"/><text x="748" y="413.5" text-anchor="end" fill="#666666" font-size="10">flip PASS 5%</text>
+<path d="M50 401.5H748" stroke="#888888" stroke-dasharray="4 3"/><text x="748" y="398.5" text-anchor="end" fill="#666666" font-size="10">flip BLOCK 15%</text>
+<rect x="71.5" y="418.0" width="24" height="6.0" fill="#4269d0"/>
+<path d="M83.5 419.3V416.4M79.5 416.4h8M79.5 419.3h8" stroke="#222222" fill="none"/>
+<path d="M107.5 425.2V422.8M103.5 422.8h8M103.5 425.2h8" stroke="#222222" fill="none"/>
+<circle cx="107.5" cy="424.0" r="5" fill="#d9622b"/>
+<text x="93.5" y="470" text-anchor="middle">Q8_0</text>
+<text x="93.5" y="484" text-anchor="middle" font-size="10" fill="#666666">WARN</text>
+<rect x="159.8" y="411.4" width="24" height="12.6" fill="#4269d0"/>
+<path d="M171.8 413.4V409.2M167.8 409.2h8M167.8 413.4h8" stroke="#222222" fill="none"/>
+<path d="M195.8 425.0V421.5M191.8 421.5h8M191.8 425.0h8" stroke="#222222" fill="none"/>
+<circle cx="195.8" cy="423.2" r="5" fill="#d9622b"/>
+<text x="181.8" y="470" text-anchor="middle">Q6_K</text>
+<text x="181.8" y="484" text-anchor="middle" font-size="10" fill="#666666">WARN</text>
+<rect x="248.1" y="395.7" width="24" height="28.3" fill="#4269d0"/>
+<path d="M260.1 398.5V392.7M256.1 392.7h8M256.1 398.5h8" stroke="#222222" fill="none"/>
+<path d="M284.1 426.4V421.5M280.1 421.5h8M280.1 426.4h8" stroke="#222222" fill="none"/>
+<circle cx="284.1" cy="424.0" r="5" fill="#d9622b"/>
+<text x="270.1" y="470" text-anchor="middle">Q5_K_M</text>
+<text x="270.1" y="484" text-anchor="middle" font-size="10" fill="#666666">BLOCK</text>
+<rect x="336.4" y="377.4" width="24" height="46.6" fill="#4269d0"/>
+<path d="M348.4 380.8V373.9M344.4 373.9h8M344.4 380.8h8" stroke="#222222" fill="none"/>
+<path d="M372.4 425.6V419.2M368.4 419.2h8M368.4 425.6h8" stroke="#222222" fill="none"/>
+<circle cx="372.4" cy="422.5" r="5" fill="#d9622b"/>
+<text x="358.4" y="470" text-anchor="middle">Q4_K_M</text>
+<text x="358.4" y="484" text-anchor="middle" font-size="10" fill="#666666">BLOCK</text>
+<rect x="424.7" y="374.0" width="24" height="50.0" fill="#4269d0"/>
+<path d="M436.7 377.5V370.5M432.7 370.5h8M432.7 377.5h8" stroke="#222222" fill="none"/>
+<path d="M460.7 429.8V423.1M456.7 423.1h8M456.7 429.8h8" stroke="#222222" fill="none"/>
+<circle cx="460.7" cy="426.4" r="5" fill="#d9622b"/>
+<text x="446.7" y="470" text-anchor="middle">Q4_0</text>
+<text x="446.7" y="484" text-anchor="middle" font-size="10" fill="#666666">BLOCK</text>
+<rect x="513.0" y="351.9" width="24" height="72.1" fill="#4269d0"/>
+<path d="M525.0 355.6V348.2M521.0 348.2h8M521.0 355.6h8" stroke="#222222" fill="none"/>
+<path d="M549.0 419.1V411.4M545.0 411.4h8M545.0 419.1h8" stroke="#222222" fill="none"/>
+<circle cx="549.0" cy="415.2" r="5" fill="#d9622b"/>
+<text x="535.0" y="470" text-anchor="middle">Q3_K_M</text>
+<text x="535.0" y="484" text-anchor="middle" font-size="10" fill="#666666">BLOCK</text>
+<rect x="601.3" y="319.1" width="24" height="104.9" fill="#4269d0"/>
+<path d="M613.3 322.6V315.8M609.3 315.8h8M609.3 322.6h8" stroke="#222222" fill="none"/>
+<path d="M637.3 413.9V404.7M633.3 404.7h8M633.3 413.9h8" stroke="#222222" fill="none"/>
+<circle cx="637.3" cy="409.2" r="5" fill="#d9622b"/>
+<text x="623.3" y="470" text-anchor="middle">Q2_K</text>
+<text x="623.3" y="484" text-anchor="middle" font-size="10" fill="#666666">BLOCK</text>
+<text x="50" y="524" font-weight="600">Qwen3-0.6B</text>
+<path d="M50 684.0H748" stroke="#e4e4e4"/><text x="44" y="688.0" text-anchor="end">-20%</text>
+<path d="M50 665.2H748" stroke="#e4e4e4"/><text x="44" y="669.2" text-anchor="end">-10%</text>
+<path d="M50 646.5H748" stroke="#e4e4e4"/><text x="44" y="650.5" text-anchor="end">0%</text>
+<path d="M50 627.8H748" stroke="#e4e4e4"/><text x="44" y="631.8" text-anchor="end">10%</text>
+<path d="M50 609.0H748" stroke="#e4e4e4"/><text x="44" y="613.0" text-anchor="end">20%</text>
+<path d="M50 590.2H748" stroke="#e4e4e4"/><text x="44" y="594.2" text-anchor="end">30%</text>
+<path d="M50 571.5H748" stroke="#e4e4e4"/><text x="44" y="575.5" text-anchor="end">40%</text>
+<path d="M50 552.8H748" stroke="#e4e4e4"/><text x="44" y="556.8" text-anchor="end">50%</text>
+<path d="M50 534.0H748" stroke="#e4e4e4"/><text x="44" y="538.0" text-anchor="end">60%</text>
+<path d="M50 637.1H748" stroke="#888888" stroke-dasharray="4 3"/><text x="748" y="634.1" text-anchor="end" fill="#666666" font-size="10">flip PASS 5%</text>
+<path d="M50 618.4H748" stroke="#888888" stroke-dasharray="4 3"/><text x="748" y="615.4" text-anchor="end" fill="#666666" font-size="10">flip BLOCK 15%</text>
+<rect x="71.5" y="642.8" width="24" height="3.8" fill="#4269d0"/>
+<path d="M83.5 643.9V641.3M79.5 641.3h8M79.5 643.9h8" stroke="#222222" fill="none"/>
+<path d="M107.5 647.6V645.8M103.5 645.8h8M103.5 647.6h8" stroke="#222222" fill="none"/>
+<circle cx="107.5" cy="646.7" r="5" fill="#d9622b"/>
+<text x="93.5" y="700" text-anchor="middle">Q8_0</text>
+<text x="93.5" y="714" text-anchor="middle" font-size="10" fill="#666666">PASS</text>
+<rect x="159.8" y="632.5" width="24" height="14.0" fill="#4269d0"/>
+<path d="M171.8 634.8V629.9M167.8 629.9h8M167.8 634.8h8" stroke="#222222" fill="none"/>
+<path d="M195.8 649.8V646.1M191.8 646.1h8M191.8 649.8h8" stroke="#222222" fill="none"/>
+<circle cx="195.8" cy="647.9" r="5" fill="#d9622b"/>
+<text x="181.8" y="700" text-anchor="middle">Q6_K</text>
+<text x="181.8" y="714" text-anchor="middle" font-size="10" fill="#666666">WARN</text>
+<rect x="248.1" y="625.9" width="24" height="20.6" fill="#4269d0"/>
+<path d="M260.1 628.7V622.9M256.1 622.9h8M256.1 628.7h8" stroke="#222222" fill="none"/>
+<path d="M284.1 648.0V643.8M280.1 643.8h8M280.1 648.0h8" stroke="#222222" fill="none"/>
+<circle cx="284.1" cy="645.9" r="5" fill="#d9622b"/>
+<text x="270.1" y="700" text-anchor="middle">Q5_K_M</text>
+<text x="270.1" y="714" text-anchor="middle" font-size="10" fill="#666666">WARN</text>
+<rect x="336.4" y="589.8" width="24" height="56.7" fill="#4269d0"/>
+<path d="M348.4 594.0V585.5M344.4 585.5h8M344.4 594.0h8" stroke="#222222" fill="none"/>
+<path d="M372.4 652.8V645.8M368.4 645.8h8M368.4 652.8h8" stroke="#222222" fill="none"/>
+<circle cx="372.4" cy="649.2" r="5" fill="#d9622b"/>
+<text x="358.4" y="700" text-anchor="middle">Q4_K_M</text>
+<text x="358.4" y="714" text-anchor="middle" font-size="10" fill="#666666">BLOCK</text>
+<rect x="424.7" y="599.5" width="24" height="47.0" fill="#4269d0"/>
+<path d="M436.7 603.4V595.4M432.7 595.4h8M432.7 603.4h8" stroke="#222222" fill="none"/>
+<path d="M460.7 651.7V645.0M456.7 645.0h8M456.7 651.7h8" stroke="#222222" fill="none"/>
+<circle cx="460.7" cy="648.3" r="5" fill="#d9622b"/>
+<text x="446.7" y="700" text-anchor="middle">Q4_0</text>
+<text x="446.7" y="714" text-anchor="middle" font-size="10" fill="#666666">BLOCK</text>
+<rect x="513.0" y="544.6" width="24" height="101.9" fill="#4269d0"/>
+<path d="M525.0 549.2V540.0M521.0 540.0h8M521.0 549.2h8" stroke="#222222" fill="none"/>
+<path d="M549.0 665.4V655.4M545.0 655.4h8M545.0 665.4h8" stroke="#222222" fill="none"/>
+<circle cx="549.0" cy="660.4" r="5" fill="#d9622b"/>
+<text x="535.0" y="700" text-anchor="middle">Q3_K_M</text>
+<text x="535.0" y="714" text-anchor="middle" font-size="10" fill="#666666">BLOCK</text>
+<rect x="601.3" y="550.4" width="24" height="96.1" fill="#4269d0"/>
+<path d="M613.3 555.1V545.8M609.3 545.8h8M609.3 555.1h8" stroke="#222222" fill="none"/>
+<path d="M637.3 653.0V643.4M633.3 643.4h8M633.3 653.0h8" stroke="#222222" fill="none"/>
+<circle cx="637.3" cy="648.2" r="5" fill="#d9622b"/>
+<text x="623.3" y="700" text-anchor="middle">Q2_K</text>
+<text x="623.3" y="714" text-anchor="middle" font-size="10" fill="#666666">BLOCK</text>
+</svg>
