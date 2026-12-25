@@ -1,10 +1,49 @@
 name: ci
 on: [push, pull_request]
+env:
+  LLAMA_COMMIT: b1b770d90d94cad9e9ea5b993bdbc383a522fb28 # the build the results were made with
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest discover -s tests -t . -v
-      # The runner needs llama.cpp, so CI builds and tests the math only.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.5
+      - run: python -m unittest discover -s tests -t . -v
+      - name: Committed reports and numbers follow from the committed rows
+        run: python scripts/check_results.py
       - run: cmake -S . -B build -DQUANTGATE_RUNNER=OFF && cmake --build build && ctest --test-dir build --output-on-failure
+
+  runner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: llama
+        with:
+          path: ~/llama
+          key: llama-${{ runner.os }}-${{ env.LLAMA_COMMIT }}
+      - name: Build llama.cpp
+        if: steps.llama.outputs.cache-hit != 'true'
+        run: |
+          git init -q /tmp/llama.cpp && cd /tmp/llama.cpp
+          git fetch -q --depth 1 https://github.com/ggml-org/llama.cpp "$LLAMA_COMMIT"
+          git checkout -q FETCH_HEAD
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DLLAMA_CURL=OFF \
+            -DLLAMA_BUILD_COMMON=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_TOOLS=OFF \
+            -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=OFF -DLLAMA_BUILD_APP=OFF
+          cmake --build build -j
+          cmake --install build --prefix ~/llama
+      - name: Build the runner with warnings as errors
+        run: |
+          cmake -S . -B build -DCMAKE_PREFIX_PATH=$HOME/llama -DCMAKE_CXX_FLAGS="-Wall -Wextra -Werror"
+          cmake --build build -j
+          ctest --test-dir build --output-on-failure
+      - name: Runner starts and rejects a missing model
+        run: |
+          export LD_LIBRARY_PATH=$HOME/llama/lib
+          printf 'a-0\ta\tq\tx|y\tx\n' > items.tsv
+          if build/runner; then exit 1; else test $? = 2; fi
+          if build/runner --model none.gguf --items items.tsv --out out.jsonl; then exit 1; else test $? = 1; fi
