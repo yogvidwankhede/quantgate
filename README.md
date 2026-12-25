@@ -1,39 +1,136 @@
 # quantgate
 
-A release gate for quantized GGUF models. Average accuracy can barely move while many
-individual answers change; this gate measures both and blocks the model if they do.
+A release gate for quantized GGUF models: it compares each quantized file with its BF16 original,
+answer by answer, and returns PASS, WARN or BLOCK.
 
-- C++ runner on the llama.cpp API: per-choice log-likelihoods, KL divergence and top-1 agreement
-  against the full-precision reference.
-- Paired bootstrap interval, exact McNemar test, PASS / WARN / BLOCK rules fixed before the first run.
+Average accuracy can stay flat while many individual answers change. On 3,000 generated questions,
+Qwen3.5-2B at Q4_K_M scored 1.4 points below BF16 (simultaneous 95% interval -0.7 to +3.5) but
+gave a **different answer on 27.0% of items** (24.8 to 29.2%).
+
+![Flip rate and accuracy drop for three models at seven quantization levels](docs/figures/flips.svg)
 
 ## Results
-These are the version 1 numbers ([results/v1-pilot](results/v1-pilot)); the version 2 benchmark under
-[docs/protocol.md](docs/protocol.md) has not been run yet.
+Three small Qwen models, seven llama.cpp quantization levels each, thresholds fixed
+[before the run](docs/protocol.md), Apple M4 Max, llama.cpp build b1b770d90.
+"Drop" is accuracy lost against BF16; "flip rate" is the share of items whose answer changed.
 
-Qwen3.5-2B, BF16 reference (conversion by unsloth), 400 generated items, Apple M4 Max,
-llama.cpp 1.0.0 (build 12359). Reference accuracy 0.647.
+Candidates blocked, by the full gate and by its accuracy rule alone:
 
-| Model | Accuracy | Drop (95% CI) | Flip rate | Lost / gained | McNemar p | Mean KL | Top-1 | Verdict |
-|---|---|---|---|---|---|---|---|---|
-| Q8_0 | 0.645 | +0.003 (-0.007, +0.013) | 0.013 | 3 / 2 | 1.000 | 0.0015 | 0.993 | PASS |
-| Q6_K | 0.650 | -0.003 (-0.015, +0.010) | 0.037 | 3 / 4 | 1.000 | 0.0080 | 0.960 | PASS |
-| Q5_K_M | 0.642 | +0.005 (-0.013, +0.022) | 0.055 | 7 / 5 | 0.774 | 0.0883 | 0.938 | WARN |
-| Q4_K_M | 0.635 | +0.013 (-0.010, +0.035) | 0.122 | 14 / 9 | 0.405 | 0.2916 | 0.915 | WARN |
-| Q4_0 | 0.590 | +0.058 (+0.013, +0.100) | 0.300 | 53 / 30 | 0.015 | 0.8830 | 0.527 | BLOCK |
-| Q3_K_M | 0.590 | +0.058 (+0.022, +0.092) | 0.223 | 39 / 16 | 0.003 | 0.5015 | 0.790 | BLOCK |
-| Q2_K | 0.245 | +0.403 (+0.340, +0.463) | 0.725 | 188 / 27 | 0.000 | 6.3227 | 0.000 | BLOCK |
+| Model | Full gate | Accuracy rule alone |
+|---|---|---|
+| Qwen3.5-2B | 5 of 7 | 1 of 7 |
+| Qwen3.5-0.8B | 5 of 7 | 2 of 7 |
+| Qwen3-0.6B | 4 of 7 | 0 of 7 |
 
+### Qwen3.5-2B
+BF16 reference: accuracy 0.440 (guessing: 0.271), 3.78 GB.
 
-**Finding.** Q4_K_M lost 1.3 accuracy points, with a 95% interval that includes zero, yet changed
-12% of predicted answers (14 lost, 9 gained). An accuracy-only check would not show this.
-Q4_0 and Q3_K_M were blocked, and Q2_K collapsed to 0.245.
+| Level | Size (GB) | Accuracy drop (CI) | Flip rate (CI) | Verdict | Rules that block | Verdict, mean scoring |
+|---|---|---|---|---|---|---|
+| Q8_0 | 2.01 | -0.002 (-0.009, +0.004) | 0.025 (0.018, 0.033) | PASS | - | PASS |
+| Q6_K | 1.56 | +0.014 (+0.002, +0.025) | 0.086 (0.073, 0.101) | WARN | - | WARN |
+| Q5_K_M | 1.41 | -0.004 (-0.018, +0.011) | 0.138 (0.121, 0.155) | BLOCK | divisibility | BLOCK |
+| Q4_K_M | 1.27 | +0.014 (-0.007, +0.035) | 0.270 (0.248, 0.292) | BLOCK | flips, divisibility | BLOCK |
+| Q4_0 | 1.20 | +0.053 (+0.029, +0.077) | 0.394 (0.370, 0.418) | BLOCK | flips, divisibility | BLOCK |
+| Q3_K_M | 1.10 | +0.034 (+0.009, +0.059) | 0.401 (0.377, 0.425) | BLOCK | flips, divisibility | BLOCK |
+| Q2_K | 0.97 | +0.172 (+0.141, +0.203) | 0.681 (0.658, 0.704) | BLOCK | accuracy, flips, arithmetic_chain, boolean_logic, code_trace, divisibility, ordering, table_lookup | BLOCK |
 
-## Run
-    brew install llama.cpp cmake ninja
-    pip install -r requirements.txt
-    ./run.sh configs/qwen3.5-2b.json
+Controls, same BF16 weights, flip rate: cpu 0.005; paraphrase 0.108; rerun 0.000.
 
-## Limits
-The items are narrow generated tasks, not a general benchmark, and one model on one machine
-does not transfer to others. The prompt format is Qwen's ChatML. Design notes: [docs/design.md](docs/design.md).
+### Qwen3.5-0.8B
+BF16 reference: accuracy 0.342 (guessing: 0.271), 1.56 GB.
+
+| Level | Size (GB) | Accuracy drop (CI) | Flip rate (CI) | Verdict | Rules that block | Verdict, mean scoring |
+|---|---|---|---|---|---|---|
+| Q8_0 | 0.83 | +0.000 (-0.008, +0.008) | 0.040 (0.031, 0.051) | WARN | - | PASS |
+| Q6_K | 0.65 | +0.005 (-0.007, +0.017) | 0.084 (0.071, 0.099) | WARN | - | WARN |
+| Q5_K_M | 0.60 | +0.000 (-0.016, +0.017) | 0.189 (0.170, 0.209) | BLOCK | flips | BLOCK |
+| Q4_K_M | 0.55 | +0.010 (-0.011, +0.032) | 0.311 (0.288, 0.334) | BLOCK | flips | BLOCK |
+| Q4_0 | 0.51 | -0.016 (-0.038, +0.006) | 0.333 (0.310, 0.357) | BLOCK | flips | BLOCK |
+| Q3_K_M | 0.48 | +0.058 (+0.032, +0.084) | 0.481 (0.456, 0.505) | BLOCK | accuracy, flips, letter_count | BLOCK |
+| Q2_K | 0.44 | +0.098 (+0.068, +0.129) | 0.699 (0.676, 0.722) | BLOCK | accuracy, flips, letter_count, ordering, table_lookup | BLOCK |
+
+Controls, same BF16 weights, flip rate: cpu 0.008; paraphrase 0.132; rerun 0.000.
+
+### Qwen3-0.6B
+BF16 reference: accuracy 0.258 (guessing: 0.271), 1.51 GB.
+
+| Level | Size (GB) | Accuracy drop (CI) | Flip rate (CI) | Verdict | Rules that block | Verdict, mean scoring |
+|---|---|---|---|---|---|---|
+| Q8_0 | 0.80 | -0.001 (-0.006, +0.004) | 0.020 (0.014, 0.028) | PASS | - | PASS |
+| Q6_K | 0.62 | -0.008 (-0.017, +0.002) | 0.075 (0.062, 0.088) | WARN | - | WARN |
+| Q5_K_M | 0.55 | +0.003 (-0.008, +0.015) | 0.110 (0.095, 0.126) | WARN | - | WARN |
+| Q4_K_M | 0.48 | -0.015 (-0.033, +0.004) | 0.302 (0.280, 0.325) | BLOCK | flips | BLOCK |
+| Q4_0 | 0.47 | -0.010 (-0.028, +0.008) | 0.251 (0.230, 0.273) | BLOCK | flips | BLOCK |
+| Q3_K_M | 0.41 | -0.074 (-0.101, -0.048) | 0.544 (0.519, 0.568) | BLOCK | flips | BLOCK |
+| Q2_K | 0.35 | -0.009 (-0.035, +0.016) | 0.512 (0.488, 0.537) | BLOCK | flips | BLOCK |
+
+Controls, same BF16 weights, flip rate: cpu 0.006; paraphrase 0.180; rerun 0.000.
+
+Full tables, with per-category results, calibration and controls, are in `results/<model>/report.md`.
+
+## What the results do and do not show
+- **Flips catch what mean accuracy misses.** At Q4_K_M the accuracy rule alone blocks none of the
+  three models; the flip rule blocks all three.
+- **Rewording one instruction also changes 11 to 18% of answers**, more than Q6_K does on any of
+  the three models. A flip is not an error, and these small models are unstable to wording as well
+  as to quantization.
+- **The items are too hard for the smallest models.** Qwen3-0.6B's BF16 reference scores 0.258
+  where guessing scores 0.271, so its accuracy numbers carry no information (Q3_K_M even "gains"
+  7.4 points). Qwen3.5-0.8B is only modestly above guessing. Flip rates remain measurable.
+- **Flip rates depend on the items.** The first version of this project, on 400 easier items,
+  measured 12.2% for the 2B model at Q4_K_M ([results/v1-pilot](results/v1-pilot)). Do not carry
+  any number here to another task.
+- **Some verdicts sit on a threshold.** Qwen3.5-0.8B at Q8_0 is WARN with summed scoring (upper
+  flip bound 0.051 against a limit of 0.05) and PASS with mean-per-token scoring.
+- **Narrow scope.** Multiple choice only, no free generation, no reasoning mode, one machine,
+  default `llama-quantize` settings without an importance matrix.
+
+More in the [technical report](docs/report.md).
+
+## How it works
+```mermaid
+flowchart LR
+  I["items.py<br/>seeded questions,<br/>computed answers"] --> R
+  B["BF16 GGUF"] --> R["runner.cpp<br/>llama.cpp C API<br/>score every choice"]
+  B --> Q["llama-quantize<br/>one level at a time"] --> R
+  R --> J["results/*.jsonl<br/>raw per-choice log-likelihoods"]
+  J --> G["gate.py<br/>paired intervals, McNemar,<br/>Holm, calibration"]
+  G --> V["PASS / WARN / BLOCK"]
+```
+
+A level is blocked if, with simultaneous 95% confidence, accuracy falls by more than 3 points or
+more than 15% of answers flip, or if a category drops significantly by more than 10 points. It
+passes only if the drop is at most 3 points, at most 5% of answers flip, and no category falls
+significantly by more than 3 points.
+
+## Quickstart
+Check every committed table and the figure from the raw rows (no model or llama.cpp needed;
+Python 3.12, a few minutes):
+
+```bash
+git clone https://github.com/yogvidwankhede/quantgate && cd quantgate
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/check_results.py
+.venv/bin/python -m unittest discover -s tests
+```
+
+Run the gate itself on a small sample (48 items, two levels; downloads a 3.8 GB model and needs
+about 8 GB of free disk):
+
+```bash
+brew install llama.cpp cmake ninja
+mkdir -p work && curl -L -o work/Qwen3.5-2B-BF16.gguf https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-BF16.gguf
+PYTHON=.venv/bin/python ./run.sh configs/smoke.json
+```
+
+For a full experiment use `configs/qwen3.5-2b.json`; the other two models need a local
+conversion. See [reproducing and extending](docs/reproduce.md). `python -m quantgate gate
+<results-dir>` exits 1 when a candidate is blocked, so it can gate a CI job.
+
+## Documentation
+- [Technical report](docs/report.md): method, results, limits
+- [Protocol](docs/protocol.md): the rules written before the run, and departures
+- [Design](docs/design.md): choices and rejected alternatives
+- [Reproducing and extending](docs/reproduce.md)
+- [Open research questions](docs/research.md): next experiments and how to run each

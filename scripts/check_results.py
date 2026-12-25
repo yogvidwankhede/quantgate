@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from quantgate import power  # noqa: E402
+import summarize  # noqa: E402
 from quantgate.__main__ import main  # noqa: E402
 
 REPORTS = {"report.md": "sum", "report_mean_scoring.md": "mean"}
@@ -28,6 +29,10 @@ def check():
     saved = ROOT / "results" / "power.md"
     if saved.exists() and power.report() != saved.read_text():
         bad.append("results/power.md")
+    for name, text in summarize.outputs().items():
+        path = ROOT / name
+        if not path.exists() or path.read_text() != text:
+            bad.append(name)
     return bad
 
 

@@ -1,0 +1,34 @@
+{
+  "config": {
+    "template": "chatml-nothink",
+    "levels": [
+      "Q8_0",
+      "Q6_K",
+      "Q5_K_M",
+      "Q4_K_M",
+      "Q4_0",
+      "Q3_K_M",
+      "Q2_K"
+    ],
+    "per_category": 250,
+    "seed": 2026,
+    "controls": true,
+    "source": "Qwen/Qwen3-0.6B at c1899de289a04d12100db370d81485cdf75e47ca, converted by scripts/convert.sh",
+    "name": "qwen3-0.6b",
+    "model": "Qwen3-0.6B-BF16.gguf"
+  },
+  "model_sha256": "cbff2148cac4f475dfe5de30d8dd67a2433d5eef720d3068b03848383c0235c9",
+  "items_sha256": "90fdb44f4da02b1d255c847d81da7b4248e51a8b49c130a1441c8dd9585b49ff",
+  "llama_cpp": "1.0.0 (build 12359, commit b1b770d90)",
+  "hardware": "Apple M4 Max",
+  "file_bytes": {
+    "reference": 1509347712,
+    "Q8_0": 804753792,
+    "Q6_K": 622733696,
+    "Q5_K_M": 551378304,
+    "Q4_K_M": 484220288,
+    "Q4_0": 469081472,
+    "Q3_K_M": 413979008,
+    "Q2_K": 347288960
+  }
+}
