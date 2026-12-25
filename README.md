@@ -8,6 +8,9 @@ individual answers change; this gate measures both and blocks the model if they 
 - Paired bootstrap interval, exact McNemar test, PASS / WARN / BLOCK rules fixed before the first run.
 
 ## Results
+These are the version 1 numbers ([results/v1-pilot](results/v1-pilot)); the version 2 benchmark under
+[docs/protocol.md](docs/protocol.md) has not been run yet.
+
 Qwen3.5-2B, BF16 reference (conversion by unsloth), 400 generated items, Apple M4 Max,
 llama.cpp 1.0.0 (build 12359). Reference accuracy 0.647.
 
@@ -28,7 +31,8 @@ Q4_0 and Q3_K_M were blocked, and Q2_K collapsed to 0.245.
 
 ## Run
     brew install llama.cpp cmake ninja
-    ./run.sh path/to/model-bf16.gguf
+    pip install -r requirements.txt
+    ./run.sh configs/qwen3.5-2b.json
 
 ## Limits
 The items are narrow generated tasks, not a general benchmark, and one model on one machine

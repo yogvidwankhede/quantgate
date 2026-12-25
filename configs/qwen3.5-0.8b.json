@@ -1,0 +1,5 @@
+{
+  "name": "qwen3.5-0.8b",
+  "model": "work/Qwen3.5-0.8B-BF16.gguf",
+  "source": "Qwen/Qwen3.5-0.8B at 2fc06364715b967f1860aea9cf38778875588b17, converted by scripts/convert.sh"
+}

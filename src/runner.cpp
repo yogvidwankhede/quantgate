@@ -4,43 +4,30 @@
 // Items: one per line, tab separated: id, category, question, choices (| separated), answer.
 // Reference: runner --model bf16.gguf --items items.tsv --out ref.jsonl --dump ref.bin
 // Candidate: runner --model q4.gguf   --items items.tsv --out q4.jsonl  --ref ref.bin
+//
+// The dump holds each item's next-token log-probabilities as 16-bit floats.
+#include "ggml.h"
+#include "items.hpp"
 #include "llama.h"
 #include "metrics.hpp"
 
+#include <algorithm>
 #include <cstdio>
 #include <fstream>
 #include <map>
-#include <sstream>
+#include <memory>
 #include <stdexcept>
 #include <string>
 #include <vector>
 
 namespace {
 
-// Text appended after the chat template. Reasoning models need an empty think block
-// so that the next token is the answer itself.
-const char * const kNoThink = "<think>\n\n</think>\n\n";
-
-struct Item { std::string id, category, question, answer; std::vector<std::string> choices; };
-
-std::vector<std::string> split(const std::string & s, char sep) {
-    std::vector<std::string> out;
-    std::stringstream ss(s);
-    for (std::string part; std::getline(ss, part, sep);) out.push_back(part);
-    return out;
-}
-
-std::vector<Item> read_items(const std::string & path) {
-    std::ifstream in(path);
-    if (!in) throw std::runtime_error("cannot open items file: " + path);
-    std::vector<Item> items;
-    for (std::string line; std::getline(in, line);) {
-        const auto f = split(line, '\t');
-        if (f.size() != 5) throw std::runtime_error("bad item line: " + line);
-        items.push_back({f[0], f[1], f[2], f[4], split(f[3], '|')});
-    }
-    if (items.empty()) throw std::runtime_error("no items in " + path);
-    return items;
+// llama.cpp's built-in template matcher does not know every Jinja template, so the
+// ChatML turns used by Qwen models are written out here. Reasoning models get an
+// empty think block so that the next token is the answer itself.
+std::string chat_prompt(const std::string & question, const std::string & style) {
+    const std::string turns = "<|im_start|>user\n" + question + "<|im_end|>\n<|im_start|>assistant\n";
+    return style == "chatml" ? turns : turns + "<think>\n\n</think>\n\n";
 }
 
 std::vector<llama_token> tokenize(const llama_vocab * vocab, const std::string & text, bool parse_special) {
@@ -53,89 +40,118 @@ std::vector<llama_token> tokenize(const llama_vocab * vocab, const std::string &
     return out;
 }
 
-// llama.cpp's built-in template matcher does not know every Jinja template,
-// so the ChatML turn format used by Qwen models is written out here.
-std::string chat_prompt(const std::string & question) {
-    return "<|im_start|>user\n" + question + "<|im_end|>\n<|im_start|>assistant\n" + kNoThink;
-}
+struct Model {
+    llama_model * model = nullptr;
+    llama_context * ctx = nullptr;
+    int n_vocab = 0;
 
-std::vector<float> decode_log_probs(llama_context * ctx, std::vector<llama_token> tokens, int n_vocab) {
-    if (llama_decode(ctx, llama_batch_get_one(tokens.data(), static_cast<int32_t>(tokens.size()))) != 0) {
-        throw std::runtime_error("llama_decode failed");
+    Model(const std::string & path, int gpu_layers) {
+        llama_model_params mp = llama_model_default_params();
+        if (gpu_layers >= 0) mp.n_gpu_layers = gpu_layers;
+        model = llama_model_load_from_file(path.c_str(), mp);
+        if (!model) throw std::runtime_error("cannot load model: " + path);
+        llama_context_params cp = llama_context_default_params();
+        cp.n_ctx = 1024;
+        cp.n_batch = 1024;
+        if (gpu_layers == 0) {
+            cp.offload_kqv = false;
+            cp.op_offload = false;
+        }
+        ctx = llama_init_from_model(model, cp);
+        if (!ctx) throw std::runtime_error("cannot create context");
+        n_vocab = llama_vocab_n_tokens(llama_model_get_vocab(model));
     }
-    return quantgate::log_softmax(llama_get_logits_ith(ctx, -1), n_vocab);
-}
+    ~Model() {
+        if (ctx) llama_free(ctx);
+        if (model) llama_model_free(model);
+    }
+    Model(const Model &) = delete;
+    Model & operator=(const Model &) = delete;
+
+    std::vector<float> decode(std::vector<llama_token> tokens) {
+        if (llama_decode(ctx, llama_batch_get_one(tokens.data(), static_cast<int32_t>(tokens.size()))) != 0) {
+            throw std::runtime_error("llama_decode failed");
+        }
+        return quantgate::log_softmax(llama_get_logits_ith(ctx, -1), n_vocab);
+    }
+};
 
 int run(const std::map<std::string, std::string> & args) {
-    const auto items = read_items(args.at("--items"));
+    const auto items = quantgate::read_items(args.at("--items"));
+    const std::string style = args.count("--template") ? args.at("--template") : "chatml-nothink";
+    if (style != "chatml" && style != "chatml-nothink") throw std::runtime_error("unknown template: " + style);
+    const int gpu_layers = args.count("--gpu-layers") ? std::stoi(args.at("--gpu-layers")) : -1;
+    // --redecode feeds the prompt again for every choice instead of restoring its state.
+    // It is slower and exists to check that restoring changes nothing.
+    const bool redecode = args.count("--redecode") && args.at("--redecode") == "1";
 
-    llama_backend_init();
-    llama_model * model = llama_model_load_from_file(args.at("--model").c_str(), llama_model_default_params());
-    if (!model) throw std::runtime_error("cannot load model");
-    llama_context_params cp = llama_context_default_params();
-    cp.n_ctx = 1024;
-    cp.n_batch = 1024;
-    llama_context * ctx = llama_init_from_model(model, cp);
-    if (!ctx) throw std::runtime_error("cannot create context");
-    const llama_vocab * vocab = llama_model_get_vocab(model);
-    const int n_vocab = llama_vocab_n_tokens(vocab);
+    Model m(args.at("--model"), gpu_layers);
+    const llama_vocab * vocab = llama_model_get_vocab(m.model);
 
     std::ofstream out(args.at("--out"));
     if (!out) throw std::runtime_error("cannot write output");
     std::ofstream dump;
     std::ifstream ref;
-    if (args.count("--dump")) dump.open(args.at("--dump"), std::ios::binary);
+    if (args.count("--dump")) {
+        dump.open(args.at("--dump"), std::ios::binary);
+        if (!dump) throw std::runtime_error("cannot write reference dump");
+    }
     if (args.count("--ref")) {
         ref.open(args.at("--ref"), std::ios::binary);
         if (!ref) throw std::runtime_error("cannot open reference dump");
     }
 
+    std::vector<ggml_fp16_t> half(m.n_vocab);
+    std::vector<uint8_t> state;
     for (const auto & item : items) {
-        const auto prompt = tokenize(vocab, chat_prompt(item.question), true);
+        const auto prompt = tokenize(vocab, chat_prompt(item.question, style), true);
 
-        llama_memory_clear(llama_get_memory(ctx), true);
-        const auto first = decode_log_probs(ctx, prompt, n_vocab);
+        llama_memory_clear(llama_get_memory(m.ctx), true);
+        const auto first = m.decode(prompt);
+        state.resize(llama_state_seq_get_size(m.ctx, 0));
+        if (llama_state_seq_get_data(m.ctx, state.data(), state.size(), 0) == 0) {
+            throw std::runtime_error("cannot save prompt state");
+        }
 
         double kl = 0.0;
         bool top1 = true;
         if (dump.is_open()) {
-            dump.write(reinterpret_cast<const char *>(first.data()), n_vocab * sizeof(float));
+            ggml_fp32_to_fp16_row(first.data(), half.data(), m.n_vocab);
+            dump.write(reinterpret_cast<const char *>(half.data()), m.n_vocab * sizeof(ggml_fp16_t));
         }
         if (ref.is_open()) {
-            std::vector<float> reference(n_vocab);
-            ref.read(reinterpret_cast<char *>(reference.data()), n_vocab * sizeof(float));
+            ref.read(reinterpret_cast<char *>(half.data()), m.n_vocab * sizeof(ggml_fp16_t));
             if (!ref) throw std::runtime_error("reference dump does not match items or vocabulary");
+            std::vector<float> wide(m.n_vocab);
+            ggml_fp16_to_fp32_row(half.data(), wide.data(), m.n_vocab);
+            const auto reference = quantgate::log_softmax(wide.data(), wide.size()); // renormalise
             kl = quantgate::kl_divergence(reference, first);
             top1 = quantgate::argmax(reference) == quantgate::argmax(first);
         }
 
-        // Mean log-likelihood per token of each choice, from a fresh prompt.
-        std::string best;
-        double best_score = 0.0, correct_score = 0.0;
-        for (size_t c = 0; c < item.choices.size(); ++c) {
-            llama_memory_clear(llama_get_memory(ctx), true);
-            auto log_probs = decode_log_probs(ctx, prompt, n_vocab);
-            const auto tokens = tokenize(vocab, item.choices[c], false);
-            double score = 0.0;
-            for (size_t t = 0; t < tokens.size(); ++t) {
-                score += log_probs[tokens[t]];
-                if (t + 1 < tokens.size()) log_probs = decode_log_probs(ctx, {tokens[t]}, n_vocab);
+        std::vector<double> scores;
+        std::vector<size_t> lengths;
+        for (const auto & choice : item.choices) {
+            const auto tokens = tokenize(vocab, choice, false);
+            double score = first[tokens[0]];
+            if (tokens.size() > 1 || redecode) {
+                llama_memory_clear(llama_get_memory(m.ctx), true);
+                if (redecode) {
+                    m.decode(prompt);
+                } else if (llama_state_seq_set_data(m.ctx, state.data(), state.size(), 0) == 0) {
+                    throw std::runtime_error("cannot restore prompt state");
+                }
+                for (size_t t = 1; t < tokens.size(); ++t) score += m.decode({tokens[t - 1]})[tokens[t]];
             }
-            score /= static_cast<double>(tokens.size()); // so long choices are not penalised
-            if (c == 0 || score > best_score) { best = item.choices[c]; best_score = score; }
-            if (item.choices[c] == item.answer) correct_score = score;
+            scores.push_back(score);
+            lengths.push_back(tokens.size());
         }
 
-        // ids, categories and choices come from items.py and contain no quotes or backslashes.
-        out << "{\"id\":\"" << item.id << "\",\"category\":\"" << item.category
-            << "\",\"predicted\":\"" << best << "\",\"correct\":" << (best == item.answer ? "true" : "false")
-            << ",\"answer_logprob\":" << correct_score << ",\"kl\":" << kl
-            << ",\"top1_agree\":" << (top1 ? "true" : "false") << "}\n";
+        out << quantgate::result_json(item, scores, lengths, kl, top1) << '\n';
     }
-
-    llama_free(ctx);
-    llama_model_free(model);
-    llama_backend_free();
+    if (ref.is_open() && ref.peek() != std::ifstream::traits_type::eof()) {
+        throw std::runtime_error("reference dump is longer than the items");
+    }
     return 0;
 }
 
@@ -145,11 +161,17 @@ int main(int argc, char ** argv) {
     std::map<std::string, std::string> args;
     for (int i = 1; i + 1 < argc; i += 2) args[argv[i]] = argv[i + 1];
     if (!args.count("--model") || !args.count("--items") || !args.count("--out")) {
-        std::fprintf(stderr, "usage: runner --model M.gguf --items items.tsv --out out.jsonl [--dump ref.bin | --ref ref.bin]\n");
+        std::fprintf(stderr,
+                     "usage: runner --model M.gguf --items items.tsv --out out.jsonl\n"
+                     "              [--dump ref.bin | --ref ref.bin] [--template chatml-nothink|chatml]\n"
+                     "              [--gpu-layers N] [--redecode 1]\n");
         return 2;
     }
     try {
-        return run(args);
+        llama_backend_init();
+        const int code = run(args);
+        llama_backend_free();
+        return code;
     } catch (const std::exception & e) {
         std::fprintf(stderr, "error: %s\n", e.what());
         return 1;
