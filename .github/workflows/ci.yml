@@ -1,0 +1,10 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -t . -v
+      # The runner needs llama.cpp, so CI builds and tests the math only.
+      - run: cmake -S . -B build -DQUANTGATE_RUNNER=OFF && cmake --build build && ctest --test-dir build --output-on-failure
