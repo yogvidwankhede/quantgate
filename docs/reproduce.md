@@ -12,6 +12,7 @@ Put BF16 GGUF files where the configs expect them.
 | Config | How to get the file |
 |---|---|
 | `configs/qwen3.5-2b.json` | `Qwen3.5-2B-BF16.gguf` from the Hugging Face repo `unsloth/Qwen3.5-2B-GGUF` |
+| `configs/qwen3-1.7b.json` | `Qwen3-1.7B-BF16.gguf` from `unsloth/Qwen3-1.7B-GGUF` at revision `d7f544ee` (3.45 GB) |
 | `configs/qwen3.5-0.8b.json` | `Qwen/Qwen3.5-0.8B` at revision `2fc06364`, then `scripts/convert.sh` |
 | `configs/qwen3-0.6b.json` | `Qwen/Qwen3-0.6B` at revision `c1899de2`, then `scripts/convert.sh` |
 
@@ -30,7 +31,7 @@ Re-deriving every table from the committed rows needs no model:
 
     python scripts/check_results.py
 
-The full runs took 35 minutes (0.6B), 43 minutes (0.8B) and 90 minutes (2B) on an Apple M4 Max
+The full runs took 35 minutes (0.6B), 43 minutes (0.8B), 82 minutes (1.7B) and 90 minutes (2B) on an Apple M4 Max
 that was also running other work. `configs/smoke.json` is a quick end-to-end check, not a result.
 
 Conversion needs `torch` and `transformers` in `$PYTHON`; the script fetches llama.cpp's converter

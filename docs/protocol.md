@@ -65,3 +65,10 @@ top-1 agreement, and flip rate by thirds of reference confidence.
 No rule, threshold, item or model changed after the run. Added to the reporting after seeing the
 results: a table of what the accuracy rule alone would block, which rules block each candidate,
 the guessing baseline and a summary figure (`scripts/summarize.py`).
+
+## Addition: a fourth model (2026-12-27)
+Qwen3-1.7B (BF16 GGUF converted by unsloth, revision d7f544ee) was added after the results for the
+other three models had been seen, to test a larger model than the one that scores at chance. This
+section was committed before any run on it. Items, candidates, scoring, controls, thresholds and
+family size are those above. It was not piloted, and it is reported whatever it shows, including
+a reference accuracy at chance.

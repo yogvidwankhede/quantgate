@@ -7,11 +7,12 @@ Average accuracy can stay flat while many individual answers change. On 3,000 ge
 Qwen3.5-2B at Q4_K_M scored 1.4 points below BF16 (simultaneous 95% interval -0.7 to +3.5) but
 gave a **different answer on 27.0% of items** (24.8 to 29.2%).
 
-![Flip rate and accuracy drop for three models at seven quantization levels](docs/figures/flips.svg)
+![Flip rate and accuracy drop for four models at seven quantization levels](docs/figures/flips.svg)
 
 ## Results
-Three small Qwen models, seven llama.cpp quantization levels each, thresholds fixed
-[before the run](docs/protocol.md), Apple M4 Max, llama.cpp build b1b770d90.
+Four small Qwen models, seven llama.cpp quantization levels each, thresholds fixed
+[before the runs](docs/protocol.md), Apple M4 Max, llama.cpp build b1b770d90. Qwen3-1.7B was added
+after the other three had been seen, and registered in the protocol before its run.
 "Drop" is accuracy lost against BF16; "flip rate" is the share of items whose answer changed.
 
 Candidates blocked, by the full gate and by its accuracy rule alone:
@@ -19,6 +20,7 @@ Candidates blocked, by the full gate and by its accuracy rule alone:
 | Model | Full gate | Accuracy rule alone |
 |---|---|---|
 | Qwen3.5-2B | 5 of 7 | 1 of 7 |
+| Qwen3-1.7B | 5 of 7 | 2 of 7 |
 | Qwen3.5-0.8B | 5 of 7 | 2 of 7 |
 | Qwen3-0.6B | 4 of 7 | 0 of 7 |
 
@@ -36,6 +38,21 @@ BF16 reference: accuracy 0.440 (guessing: 0.271), 3.78 GB.
 | Q2_K | 0.97 | +0.172 (+0.141, +0.203) | 0.681 (0.658, 0.704) | BLOCK | accuracy, flips, arithmetic_chain, boolean_logic, code_trace, divisibility, ordering, table_lookup | BLOCK |
 
 Controls, same BF16 weights, flip rate: cpu 0.005; paraphrase 0.108; rerun 0.000.
+
+### Qwen3-1.7B
+BF16 reference: accuracy 0.362 (guessing: 0.271), 3.45 GB.
+
+| Level | Size (GB) | Accuracy drop (CI) | Flip rate (CI) | Verdict | Rules that block | Verdict, mean scoring |
+|---|---|---|---|---|---|---|
+| Q8_0 | 1.83 | +0.013 (+0.001, +0.025) | 0.090 (0.076, 0.105) | WARN | - | WARN |
+| Q6_K | 1.42 | -0.001 (-0.014, +0.012) | 0.123 (0.107, 0.140) | WARN | - | WARN |
+| Q5_K_M | 1.26 | +0.020 (+0.003, +0.038) | 0.198 (0.179, 0.219) | BLOCK | flips | BLOCK |
+| Q4_K_M | 1.11 | +0.018 (-0.003, +0.040) | 0.318 (0.295, 0.341) | BLOCK | flips, letter_count | BLOCK |
+| Q4_0 | 1.05 | -0.002 (-0.024, +0.020) | 0.328 (0.305, 0.352) | BLOCK | flips | BLOCK |
+| Q3_K_M | 0.94 | +0.072 (+0.045, +0.099) | 0.509 (0.484, 0.534) | BLOCK | accuracy, flips, alphabetical, letter_count | BLOCK |
+| Q2_K | 0.78 | +0.074 (+0.043, +0.105) | 0.650 (0.626, 0.673) | BLOCK | accuracy, flips, letter_count, table_lookup | BLOCK |
+
+Controls, same BF16 weights, flip rate: cpu 0.006; paraphrase 0.219; rerun 0.000.
 
 ### Qwen3.5-0.8B
 BF16 reference: accuracy 0.342 (guessing: 0.271), 1.56 GB.
@@ -71,13 +88,19 @@ Full tables, with per-category results, calibration and controls, are in `result
 
 ## What the results do and do not show
 - **Flips catch what mean accuracy misses.** At Q4_K_M the accuracy rule alone blocks none of the
-  three models; the flip rule blocks all three.
-- **Rewording one instruction also changes 11 to 18% of answers**, more than Q6_K does on any of
-  the three models. A flip is not an error, and these small models are unstable to wording as well
+  four models; the flip rule blocks all four.
+- **Rewording one instruction also changes 11 to 22% of answers**, on every model more than Q6_K
+  does on that model. A flip is not an error, and these small models are unstable to wording as well
   as to quantization.
 - **The items are too hard for the smallest models.** Qwen3-0.6B's BF16 reference scores 0.258
   where guessing scores 0.271, so its accuracy numbers carry no information (Q3_K_M even "gains"
-  7.4 points). Qwen3.5-0.8B is only modestly above guessing. Flip rates remain measurable.
+  7.4 points). Its flips show that answers move, not that a model that could do the task got worse.
+  Without it, 15 of 21 levels are blocked against 5 by the accuracy rule alone. Qwen3.5-0.8B
+  (0.342) and Qwen3-1.7B (0.362) are only modestly above guessing.
+- **Size is not a clean variable.** The four models span two Qwen generations and two sources of
+  BF16 files, so this is not a size sweep. Q4_K_M flips 27 to 32% on all four.
+- **Qwen3-1.7B is unusually sensitive at Q8_0** (9.0% of answers change, against 2.0 to 4.0% for the
+  others). The CPU control (0.6%) rules out run-to-run noise. The cause was not investigated.
 - **Flip rates depend on the items.** The first version of this project, on 400 easier items,
   measured 12.2% for the 2B model at Q4_K_M ([results/v1-pilot](results/v1-pilot)). Do not carry
   any number here to another task.
@@ -124,8 +147,8 @@ mkdir -p work && curl -L -o work/Qwen3.5-2B-BF16.gguf https://huggingface.co/uns
 PYTHON=.venv/bin/python ./run.sh configs/smoke.json
 ```
 
-For a full experiment use `configs/qwen3.5-2b.json`; the other two models need a local
-conversion. See [reproducing and extending](docs/reproduce.md). `python -m quantgate gate
+For a full experiment use `configs/qwen3.5-2b.json`; `configs/qwen3-1.7b.json` also runs on a downloaded file; the
+0.8B and 0.6B models need a local conversion. See [reproducing and extending](docs/reproduce.md). `python -m quantgate gate
 <results-dir>` exits 1 when a candidate is blocked, so it can gate a CI job.
 
 ## Documentation

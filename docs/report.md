@@ -1,17 +1,18 @@
 # Technical report: answer flips under llama.cpp quantization
 
 ## Summary
-Across three small Qwen models, llama.cpp quantization changed many answers at levels where mean
+Across four small Qwen models, llama.cpp quantization changed many answers at levels where mean
 accuracy moved little. Under rules fixed before the run, 5 of 7 levels were blocked for
-Qwen3.5-2B, 5 of 7 for Qwen3.5-0.8B and 4 of 7 for Qwen3-0.6B. The accuracy rule on its own would
-have blocked 1, 2 and 0. The result comes with a large caveat: the items are hard for models this
-small, and rewording the instruction also changes 11 to 18% of answers.
+Qwen3.5-2B, 5 of 7 for Qwen3-1.7B, 5 of 7 for Qwen3.5-0.8B and 4 of 7 for Qwen3-0.6B. The accuracy
+rule on its own would have blocked 1, 2, 2 and 0. The result comes with a large caveat: the items are hard for models this
+small, and rewording the instruction also changes 11 to 22% of answers.
 
 ## Method
 - **Items.** 12 generated categories, 250 each, seed 2026. The generator computes each answer.
   Four choices everywhere except `boolean_logic` (two), so guessing scores 0.271.
-- **Models.** Qwen3.5-2B (BF16 GGUF from unsloth); Qwen3.5-0.8B and Qwen3-0.6B (converted to BF16
-  locally). Seven levels each, made with `llama-quantize` defaults.
+- **Models.** Qwen3.5-2B and Qwen3-1.7B (BF16 GGUF from unsloth); Qwen3.5-0.8B and Qwen3-0.6B
+  (converted to BF16 locally). Qwen3-1.7B was added after the other three results were seen; the
+  addition was committed to the protocol before its run. Seven levels each, made with `llama-quantize` defaults.
 - **Scoring.** Summed log-likelihood of every choice after the chat prompt, computed by a C++
   program on the llama.cpp API. Prediction is the highest; a flip is a prediction that differs from
   BF16's. Mean per token is the sensitivity analysis.
@@ -24,7 +25,7 @@ The exact rules are in [protocol.md](protocol.md).
 
 ## Results
 The headline tables are generated into [results/summary.md](../results/summary.md). Full reports:
-[2B](../results/qwen3.5-2b/report.md), [0.8B](../results/qwen3.5-0.8b/report.md),
+[2B](../results/qwen3.5-2b/report.md), [1.7B](../results/qwen3-1.7b/report.md), [0.8B](../results/qwen3.5-0.8b/report.md),
 [0.6B](../results/qwen3-0.6b/report.md), and the mean-scoring version of each beside it.
 
 ![Flip rate and accuracy drop](figures/flips.svg)
@@ -41,14 +42,14 @@ fell 12.4 points. `divisibility` is the category the 2B reference handles best (
 the most to lose. It is blocked from Q5_K_M downward.
 
 ### Noise floor and yardstick
-| Flip rate against BF16 on Metal | 2B | 0.8B | 0.6B |
-|---|---|---|---|
-| Same file, run again | 0.000 | 0.000 | 0.000 |
-| Same file, CPU only | 0.005 | 0.008 | 0.006 |
-| Same file, reworded instruction | 0.108 | 0.132 | 0.180 |
+| Flip rate against BF16 on Metal | 2B | 1.7B | 0.8B | 0.6B |
+|---|---|---|---|---|
+| Same file, run again | 0.000 | 0.000 | 0.000 | 0.000 |
+| Same file, CPU only | 0.005 | 0.006 | 0.008 | 0.006 |
+| Same file, reworded instruction | 0.108 | 0.219 | 0.132 | 0.180 |
 
-Backend differences are far below the PASS limit of 0.05. Rewording is not: for 0.6B it exceeds
-the BLOCK limit of 0.15. The thresholds come from the first version of this project and were not
+Backend differences are far below the PASS limit of 0.05. Rewording is not: for 0.6B and 1.7B it
+exceeds the BLOCK limit of 0.15. The thresholds come from the first version of this project and were not
 calibrated against any harm measure, so read BLOCK as "answers differ a lot from the original",
 not as "the model is unfit".
 
@@ -57,6 +58,13 @@ Flips concentrate where the reference is least sure. For Qwen3.5-2B at Q4_K_M th
 0.436 in the least confident third of items, 0.313 in the middle and 0.060 in the most confident.
 Calibration error stays near the reference (0.122) through Q5_K_M, is 0.211 at Q4_0 and 0.427 at
 Q2_K. Next-token KL and top-1 agreement are in the full reports.
+
+### Qwen3-1.7B at Q8_0
+Q8_0 changes 9.0% of answers on this model and 2.0 to 4.0% on the other three. Next-token KL from
+BF16 is also far larger (0.20 against at most 0.008), while the CPU control is as small as
+elsewhere, so the difference comes with the Q8_0 file and not with run-to-run noise. We did not
+investigate why, and did not compare the unsloth BF16 file tensor by tensor with Qwen's original
+weights.
 
 ### Sensitivity to the scoring rule
 With mean-per-token scoring one verdict changes: Qwen3.5-0.8B Q8_0 goes from WARN to PASS. Its
@@ -69,12 +77,12 @@ Q3_K_M has a smaller accuracy drop than Q4_0.
 
 ## Limits
 - **Floor effects.** Qwen3-0.6B's reference (0.258) is at guessing level (0.271); its accuracy
-  drops, including the 7.4 point "gain" at Q3_K_M, mean nothing. Qwen3.5-0.8B (0.342) is close to
-  the floor. In the 2B run several categories are near 0.3. A drop cannot be measured where there
+  drops, including the 7.4 point "gain" at Q3_K_M, mean nothing. Qwen3.5-0.8B (0.342) and
+  Qwen3-1.7B (0.362) are close to the floor. In the 2B run several categories are near 0.3. A drop cannot be measured where there
   is nothing to lose.
 - **Power.** The power analysis ([results/power.md](../results/power.md)) assumed that about 6% of
   items would be right in one run and wrong in the other. At Q4_K_M the observed share was 14 to
-  19%, so accuracy intervals are wider than planned and often straddle the margin (WARN on the
+  20%, so accuracy intervals are wider than planned and often straddle the margin (WARN on the
   accuracy rule alone). Within one category of 250 items, small regressions are not detectable.
 - **Item construction.** Generated questions with numeric or short answers, asked without
   reasoning. They say nothing about long-form generation, retrieval, tool use or safety behaviour.
