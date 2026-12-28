@@ -11,6 +11,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install numpy==2.5.5
+      - name: The package installs with its declared metadata
+        run: pip install --no-deps .
       - run: python -m unittest discover -s tests -t . -v
       - name: Committed reports and numbers follow from the committed rows
         run: python scripts/check_results.py

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantgate"
+version = "0.1.0"
+description = "Release gate that compares quantized GGUF models with their BF16 reference, answer by answer"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Yogvid Wankhede" }]
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.26"]
+
+[project.urls]
+Repository = "https://github.com/yogvidwankhede/quantgate"
+
+[tool.setuptools]
+packages = ["quantgate"]
