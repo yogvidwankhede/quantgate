@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 from quantgate import gate  # noqa: E402
 from quantgate.__main__ import gate_dir  # noqa: E402
 
-MODELS = [("qwen3.5-2b", "Qwen3.5-2B"), ("qwen3.5-0.8b", "Qwen3.5-0.8B"), ("qwen3-0.6b", "Qwen3-0.6B")]
+MODELS = [("qwen3.5-2b", "Qwen3.5-2B"), ("qwen3-1.7b", "Qwen3-1.7B"), ("qwen3.5-0.8b", "Qwen3.5-0.8B"), ("qwen3-0.6b", "Qwen3-0.6B")]
 FLIP, DROP, LINE, INK = "#4269d0", "#d9622b", "#888888", "#222222"
 
 

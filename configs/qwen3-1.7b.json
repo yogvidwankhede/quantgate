@@ -1,0 +1,5 @@
+{
+  "name": "qwen3-1.7b",
+  "model": "work/Qwen3-1.7B-BF16.gguf",
+  "source": "unsloth/Qwen3-1.7B-GGUF at d7f544eead698dbd1f15126ef60b45a1e1933222, Qwen3-1.7B-BF16.gguf"
+}
