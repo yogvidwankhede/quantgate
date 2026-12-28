@@ -3,6 +3,7 @@ Candidates blocked, by the full gate and by its accuracy rule alone:
 | Model | Full gate | Accuracy rule alone |
 |---|---|---|
 | Qwen3.5-2B | 5 of 7 | 1 of 7 |
+| Qwen3-1.7B | 5 of 7 | 2 of 7 |
 | Qwen3.5-0.8B | 5 of 7 | 2 of 7 |
 | Qwen3-0.6B | 4 of 7 | 0 of 7 |
 
@@ -20,6 +21,21 @@ BF16 reference: accuracy 0.440 (guessing: 0.271), 3.78 GB.
 | Q2_K | 0.97 | +0.172 (+0.141, +0.203) | 0.681 (0.658, 0.704) | BLOCK | accuracy, flips, arithmetic_chain, boolean_logic, code_trace, divisibility, ordering, table_lookup | BLOCK |
 
 Controls, same BF16 weights, flip rate: cpu 0.005; paraphrase 0.108; rerun 0.000.
+
+### Qwen3-1.7B
+BF16 reference: accuracy 0.362 (guessing: 0.271), 3.45 GB.
+
+| Level | Size (GB) | Accuracy drop (CI) | Flip rate (CI) | Verdict | Rules that block | Verdict, mean scoring |
+|---|---|---|---|---|---|---|
+| Q8_0 | 1.83 | +0.013 (+0.001, +0.025) | 0.090 (0.076, 0.105) | WARN | - | WARN |
+| Q6_K | 1.42 | -0.001 (-0.014, +0.012) | 0.123 (0.107, 0.140) | WARN | - | WARN |
+| Q5_K_M | 1.26 | +0.020 (+0.003, +0.038) | 0.198 (0.179, 0.219) | BLOCK | flips | BLOCK |
+| Q4_K_M | 1.11 | +0.018 (-0.003, +0.040) | 0.318 (0.295, 0.341) | BLOCK | flips, letter_count | BLOCK |
+| Q4_0 | 1.05 | -0.002 (-0.024, +0.020) | 0.328 (0.305, 0.352) | BLOCK | flips | BLOCK |
+| Q3_K_M | 0.94 | +0.072 (+0.045, +0.099) | 0.509 (0.484, 0.534) | BLOCK | accuracy, flips, alphabetical, letter_count | BLOCK |
+| Q2_K | 0.78 | +0.074 (+0.043, +0.105) | 0.650 (0.626, 0.673) | BLOCK | accuracy, flips, letter_count, table_lookup | BLOCK |
+
+Controls, same BF16 weights, flip rate: cpu 0.006; paraphrase 0.219; rerun 0.000.
 
 ### Qwen3.5-0.8B
 BF16 reference: accuracy 0.342 (guessing: 0.271), 1.56 GB.

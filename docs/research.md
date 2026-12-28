@@ -21,6 +21,8 @@ Keep parts of the model in higher precision and watch the flip rate per byte spe
 
 `--tensor-type` allows the same per layer.
 
+The first case to explain: Qwen3-1.7B changes 9% of its answers already at Q8_0.
+
 ## 3. Can the reference margin predict which items will flip?
 No new runs: for each committed row take the gap between the two best reference choices and fit
 flip probability against it, per level. Then ask whether a gate that scores only low-margin items
